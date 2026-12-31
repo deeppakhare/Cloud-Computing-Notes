@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cloud Computing 10-Hour Sprint — India Skills 2027 District Level MCQ notes. Hour 2: Security + Networking.">
+  <meta name="theme-color" content="#060a14">
+  <meta name="color-scheme" content="dark light">
+  <title>Hour 02 · Security + Networking — 10-Hour Cloud Sprint</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2367e8f9'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='24' height='24' rx='6' fill='url(%23g)'/%3E%3Cpath d='M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z' fill='none' stroke='%23041018' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <!-- Avoid theme flash + mark JS as available -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cloud-sprint-theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+      } catch (e) {}
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#lesson-2">Skip to notes</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- ============================== HEADER ============================== -->
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html#top" aria-label="10-Hour Cloud Sprint home">
+        <span class="brand-mark" aria-hidden="true"><i data-lucide="cloud"></i></span>
+        <span class="brand-copy">
+          <strong>10-Hour Cloud Sprint</strong>
+          <small>India Skills 2027 · District MCQ</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <span class="header-pill"><i aria-hidden="true"></i> <span data-live-pill>2 hours live</span></span>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch colour theme" title="Switch light / dark theme">
+          <span class="theme-icon sun" aria-hidden="true"><i data-lucide="sun"></i></span>
+          <span class="theme-icon moon" aria-hidden="true"><i data-lucide="moon"></i></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="shell">
+    <!-- ============================== SPRINT MAP ============================== -->
+    <section class="sprint-map" aria-label="10-hour sprint progress">
+      <div class="sprint-map-head">
+        <p class="eyebrow">Your 10-hour sprint map</p>
+        <span class="sprint-count"><b id="unlockCount">2 of 10 unlocked</b> · click an unlocked hour to switch</span>
+      </div>
+      <div class="stepper-scroll">
+        <div class="stepper" id="stepper" role="navigation" aria-label="Study hours"></div>
+      </div>
+    </section>
+
+    <!-- ============================== HOUR 2 (inserted below) ============================== -->
+        <!-- ============================== HOUR 2 ============================== -->
+    <article class="hour-panel" id="hour-2" data-hour="2">
+      <header class="hour-hero">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Hour 02 of 10</span>
+            <span class="sep" aria-hidden="true">/</span>
+            <span>50-minute block</span>
+          </div>
+          <h1>Security <span class="gradient-text">+ Networking</span></h1>
+          <p class="hero-sub">The biggest slice of the district paper — 14 security marks. Learn who can do what, how data stays private, and which path traffic takes, in plain English.</p>
+          <div class="hero-stats" aria-label="Hour 2 at a glance">
+            <span class="hero-stat"><i data-lucide="timer" aria-hidden="true"></i> 50 min</span>
+            <span class="hero-stat"><i data-lucide="layers" aria-hidden="true"></i> 10 core ideas</span>
+            <span class="hero-stat"><i data-lucide="workflow" aria-hidden="true"></i> 4 visual flows</span>
+            <span class="hero-stat"><i data-lucide="circle-help" aria-hidden="true"></i> 10-question quiz</span>
+          </div>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#s2-identity"><i data-lucide="play" aria-hidden="true"></i> Start the lesson</a>
+            <a class="btn btn-ghost" href="#s2-quiz"><i data-lucide="sparkles" aria-hidden="true"></i> Jump to self-test</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <span class="hero-orbit one"></span>
+          <span class="hero-orbit two"></span>
+          <div class="blueprint-card">
+            <div class="blueprint-top"><span>Hour 02 · Blueprint</span><strong>SEC-NET-202</strong></div>
+            <div class="cloud-chip">
+              <span class="bubble"><i data-lucide="shield-check"></i></span>
+              <span><strong>Security + Networking</strong><small>Least privilege · encrypt · isolate</small></span>
+            </div>
+            <ul class="blueprint-list">
+              <li><span class="num">01</span> Identity: least privilege <span class="ok"><i data-lucide="check"></i></span></li>
+              <li><span class="num">02</span> Encryption at rest + in transit <span class="ok"><i data-lucide="check"></i></span></li>
+              <li><span class="num">03</span> VPC: public vs private subnets <span class="ok"><i data-lucide="check"></i></span></li>
+              <li><span class="num">04</span> Edge + audit: OAC · WAF · CloudTrail <span class="ok"><i data-lucide="check"></i></span></li>
+            </ul>
+          </div>
+          <span class="float-chip chip-a"><i data-lucide="shield-check"></i> SG = stateful · NACL = stateless</span>
+          <span class="float-chip chip-b"><i data-lucide="triangle-alert"></i> Private subnet → NAT Gateway</span>
+        </div>
+      </header>
+
+      <div class="hour-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="Hour 2 navigation and checklist">
+          <div class="side-card toc-card">
+            <p class="side-title"><i data-lucide="list" aria-hidden="true"></i> On this page</p>
+            <nav class="toc" data-toc aria-label="Hour 2 sections"></nav>
+          </div>
+          <div class="side-card checklist-card">
+            <p class="side-title"><i data-lucide="circle-check-big" aria-hidden="true"></i> Hour 2 checklist</p>
+            <div class="checklist">
+              <label class="check-item"><input type="checkbox" data-check="c1"><span>I can explain least privilege, explicit deny and IAM roles</span></label>
+              <label class="check-item"><input type="checkbox" data-check="c2"><span>I know why sensitive data needs encryption at rest and in transit + what KMS adds</span></label>
+              <label class="check-item"><input type="checkbox" data-check="c3"><span>I can choose public vs private subnets and Internet Gateway vs NAT Gateway</span></label>
+              <label class="check-item"><input type="checkbox" data-check="c4"><span>I can compare security groups and network ACLs</span></label>
+              <label class="check-item"><input type="checkbox" data-check="c5"><span>I can explain CloudFront + OAC, Route 53 weighted routing, WAF and Shield</span></label>
+              <label class="check-item"><input type="checkbox" data-check="c6"><span>I know CloudTrail, CloudWatch, Config and GuardDuty + cross-account backups</span></label>
+              <label class="check-item"><input type="checkbox" data-check="quiz"><span>I scored 8/10 or higher on the self-test</span></label>
+            </div>
+            <div class="side-progress"><span>Checklist done</span><strong data-check-count>0 / 7</strong></div>
+          </div>
+        </aside>
+
+        <!-- Lesson -->
+        <div class="lesson" id="lesson-2">
+
+          <!-- 50-minute study route -->
+          <div class="route-card reveal" aria-label="Suggested 50-minute study route">
+            <div class="route-head">
+              <p class="eyebrow">Your 50-minute route</p>
+              <span class="route-note">Timebox each block — finish Hour 2, don’t perfect it.</span>
+            </div>
+            <ol class="route-steps">
+              <li><span class="route-time">0–11 min</span><span class="route-label">IAM · least privilege · encryption &amp; KMS</span></li>
+              <li><span class="route-time">11–23 min</span><span class="route-label">VPC · subnets · IGW &amp; NAT · security groups vs NACLs</span></li>
+              <li><span class="route-time">23–38 min</span><span class="route-label">Edge security · audit tools · S3 protection &amp; backups</span></li>
+              <li><span class="route-time">38–44 min</span><span class="route-label">Ten traps · copy the notebook summary</span></li>
+              <li><span class="route-time">44–50 min</span><span class="route-label">Self-test — 10 questions, target 8/10</span></li>
+            </ol>
+          </div>
+
+          <!-- 01 · IAM -->
+          <section class="lesson-section reveal" aria-labelledby="s2-identity">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">01</span>
+              <div class="section-head-text">
+                <p class="section-kicker">Who can do what?</p>
+                <h2 id="s2-identity" data-toc="Identity &amp; IAM">Identity is the new perimeter</h2>
+              </div>
+              <span class="time-badge">6 min</span>
+            </div>
+
+            <p class="lead">In the cloud, a network wall is not enough. Every request is allowed or denied based on <strong>identity and permissions</strong>. IAM decides <strong>who</strong> can do <strong>what</strong> on <strong>which resource</strong>, under <strong>which conditions</strong>.</p>
+
+            <div class="grid three mt-14">
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile"><i data-lucide="users" aria-hidden="true"></i></span><h3>Users, groups, roles</h3></div>
+                <p><strong>Users</strong> are people or apps. <strong>Groups</strong> bundle permissions for people. <strong>Roles</strong> issue temporary credentials that people, services or workloads assume — prefer roles over long-lived access keys.</p>
+              </div>
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile rose"><i data-lucide="key-round" aria-hidden="true"></i></span><h3>Least privilege</h3></div>
+                <p>Grant only the permissions a task needs — nothing more. If credentials leak or a workload is misconfigured, the <strong>blast radius</strong> stays small.</p>
+              </div>
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile amber"><i data-lucide="lock-keyhole" aria-hidden="true"></i></span><h3>Protect the root user</h3></div>
+                <p>The root user owns the account. Use it only for the few account-level tasks, turn on <strong>MFA</strong>, and never use it for everyday work.</p>
+              </div>
+            </div>
+
+            <h3 class="mt-22">How IAM decides: explicit deny wins, default is deny</h3>
+            <div class="shift-flow">
+              <div class="shift-lane old">
+                <span class="lane-tag">1 · Explicit deny</span>
+                <div class="flow-nodes"><span class="flow-node">Request arrives</span><b>→</b><span class="flow-node">Any policy explicitly denies it?</span><b>→</b><span class="flow-node">DENY — always wins</span></div>
+              </div>
+              <div class="shift-lane new">
+                <span class="lane-tag">2 · Explicit allow</span>
+                <div class="flow-nodes"><span class="flow-node">No explicit deny</span><b>→</b><span class="flow-node">A policy explicitly allows the action?</span><b>→</b><span class="flow-node">ALLOW</span></div>
+              </div>
+              <div class="shift-lane mid">
+                <span class="lane-tag">3 · No match</span>
+                <div class="flow-nodes"><span class="flow-node">Nothing allows or denies</span><b>→</b><span class="flow-node">Implicit default</span><b>→</b><span class="flow-node">DENY</span></div>
+              </div>
+            </div>
+
+            <div class="grid two mt-14">
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile green"><i data-lucide="user-round-check" aria-hidden="true"></i></span><h3>Federation &amp; single sign-on</h3></div>
+                <p>Connect a <strong>corporate identity provider</strong> so users sign in with existing accounts. Lifecycle management (joiner / mover / leaver) improves, credential sprawl shrinks, and sign-ins are still logged for audit.</p>
+              </div>
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile violet"><i data-lucide="layers" aria-hidden="true"></i></span><h3>Multi-account strategy</h3></div>
+                <p>Separate environments and teams into separate accounts. It limits the <strong>blast radius</strong> of a mistake, separates billing and lets you apply guardrails per account.</p>
+              </div>
+            </div>
+
+            <div class="callout exam" role="note">
+              <i data-lucide="badge-check" aria-hidden="true"></i>
+              <div><strong>Exam rule:</strong> Least privilege = only the permissions the task needs, which reduces blast radius. Explicit <strong>Deny</strong> overrides any Allow; anything not explicitly allowed is denied by default.</div>
+            </div>
+            <div class="callout trap" role="note">
+              <i data-lucide="octagon-x" aria-hidden="true"></i>
+              <div><strong>Traps:</strong> “Share long-lived access keys across services,” “give everyone admin so tickets disappear,” or “federation removes responsibilities like logging.” All wrong — roles, least privilege and continuous logging stay.</div>
+            </div>
+          </section>
+
+          <!-- 02 · Encryption -->
+          <section class="lesson-section reveal" aria-labelledby="s2-encryption">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">02</span>
+              <div class="section-head-text">
+                <p class="section-kicker">Make stolen data useless</p>
+                <h2 id="s2-encryption" data-toc="Encryption &amp; KMS">Encryption &amp; key management</h2>
+              </div>
+              <span class="time-badge">5 min</span>
+            </div>
+
+            <p class="lead">Encryption scrambles data so only a holder of the right key can read it. For sensitive records, the exam expects <strong>two locks: encryption at rest and encryption in transit</strong>.</p>
+
+            <div class="grid two mt-14">
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile"><i data-lucide="hard-drive" aria-hidden="true"></i></span><h3>At rest</h3></div>
+                <p>Data sitting on storage: S3 objects, EBS volumes, RDS databases and backups. If a disk or backup is copied, it is useless ciphertext without the key.</p>
+              </div>
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile green"><i data-lucide="arrow-left-right" aria-hidden="true"></i></span><h3>In transit</h3></div>
+                <p>Data moving across a network: browser to app, app to database, service to service. <strong>TLS</strong> protects it from interception and tampering on the path.</p>
+              </div>
+            </div>
+
+            <h3 class="mt-22">Envelope encryption with AWS KMS</h3>
+            <div class="shift-flow">
+              <div class="shift-lane new">
+                <span class="lane-tag">KMS pattern</span>
+                <div class="flow-nodes">
+                  <span class="flow-node">Plaintext data</span><b>→</b>
+                  <span class="flow-node">Encrypted with a data key</span><b>→</b>
+                  <span class="flow-node">Data key encrypted by a KMS key (CMK)</span><b>→</b>
+                  <span class="flow-node">Store ciphertext + encrypted data key</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid two mt-14">
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile violet"><i data-lucide="key-round" aria-hidden="true"></i></span><h3>AWS KMS — centralized key control</h3></div>
+                <p>Create and manage keys with <strong>rotation, auditing and controlled access</strong>. Key policies decide who may use or decrypt a key. Envelope encryption lets KMS protect the keys that protect your data.</p>
+              </div>
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile amber"><i data-lucide="file-lock-2" aria-hidden="true"></i></span><h3>Secrets are not code</h3></div>
+                <p>API keys, passwords and tokens belong in a secrets manager such as <strong>AWS Secrets Manager</strong> — never hard-coded in repositories, build pipelines or public buckets. Rotate them if exposed.</p>
+              </div>
+            </div>
+
+            <div class="callout exam" role="note">
+              <i data-lucide="badge-check" aria-hidden="true"></i>
+              <div><strong>Exam rule:</strong> A centralized key service brings <strong>rotation, auditing and controlled access</strong> while reducing risk and operational complexity. For sensitive records, use encryption <strong>both at rest and in transit</strong>.</div>
+            </div>
+            <div class="callout trap" role="note">
+              <i data-lucide="octagon-x" aria-hidden="true"></i>
+              <div><strong>Traps:</strong> “Encrypt at rest only for internal networks,” “encrypt in transit only,” “hard-code keys for faster deploys,” “store keys in public-read S3 so every service can fetch them.” All wrong.</div>
+            </div>
+          </section>
+
+          <!-- 03 · VPC -->
+          <section class="lesson-section reveal" aria-labelledby="s2-vpc">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">03</span>
+              <div class="section-head-text">
+                <p class="section-kicker">Where resources live</p>
+                <h2 id="s2-vpc" data-toc="VPC, subnets &amp; NAT">Inside a VPC: public vs private</h2>
+              </div>
+              <span class="time-badge">7 min</span>
+            </div>
+
+            <p class="lead">A <strong>VPC (Virtual Private Cloud)</strong> is your own isolated network inside the provider. A <strong>CIDR</strong> block sets its address range; <strong>subnets</strong> slice it up; <strong>route tables</strong> decide where traffic goes.</p>
+
+            <div class="vpc-wrap" role="img" aria-label="Inside a VPC, a public subnet with a web load balancer and NAT Gateway routes to an Internet Gateway. A private subnet with app servers and databases routes outbound through the NAT Gateway and has no public IP addresses.">
+              <div class="vpc-top">
+                <span class="vpc-title"><i data-lucide="network" aria-hidden="true"></i> VPC · 10.0.0.0/16 · us-east-1</span>
+                <span class="pill cyan">Route tables choose the path</span>
+              </div>
+              <div class="vpc-grid">
+                <div class="vpc-subnet public">
+                  <div class="vpc-sub-head"><strong>Public subnet</strong><small>0.0.0.0/0 → Internet Gateway</small></div>
+                  <div class="vpc-nodes">
+                    <div class="vpc-node"><i data-lucide="globe-2" aria-hidden="true"></i> Web / load balancer <small>internet-facing</small></div>
+                    <div class="vpc-node"><i data-lucide="arrow-left-right" aria-hidden="true"></i> NAT Gateway <small>outbound for private</small></div>
+                  </div>
+                </div>
+                <div class="vpc-subnet private">
+                  <div class="vpc-sub-head"><strong>Private subnet</strong><small>0.0.0.0/0 → NAT Gateway</small></div>
+                  <div class="vpc-nodes">
+                    <div class="vpc-node private"><i data-lucide="server" aria-hidden="true"></i> App servers <small>no public IP</small></div>
+                    <div class="vpc-node private"><i data-lucide="database" aria-hidden="true"></i> Database <small>no inbound internet</small></div>
+                  </div>
+                </div>
+              </div>
+              <div class="vpc-gateways">
+                <div class="vpc-gateway"><i data-lucide="door-open" aria-hidden="true"></i><div><strong>Internet Gateway:</strong> connects a public subnet to the internet — inbound and outbound.</div></div>
+                <div class="vpc-gateway"><i data-lucide="shield" aria-hidden="true"></i><div><strong>NAT Gateway:</strong> lets private subnets reach the internet outbound only. No unsolicited inbound connections.</div></div>
+              </div>
+            </div>
+
+            <div class="grid two mt-14">
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile"><i data-lucide="globe-2" aria-hidden="true"></i></span><h3>Public subnet</h3></div>
+                <p>Its route table sends internet traffic (<strong>0.0.0.0/0</strong>) to an <strong>Internet Gateway</strong>. Load balancers, web front ends and NAT Gateways usually live here.</p>
+              </div>
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile violet"><i data-lucide="lock-keyhole" aria-hidden="true"></i></span><h3>Private subnet</h3></div>
+                <p>No direct route to the internet. App servers and databases live here. They still reach the internet for updates through a <strong>NAT Gateway</strong> in a public subnet — <strong>outbound only</strong>.</p>
+              </div>
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile amber"><i data-lucide="waypoints" aria-hidden="true"></i></span><h3>CIDR planning before peering</h3></div>
+                <p>VPC peering only works when the two VPCs have <strong>non-overlapping CIDRs</strong>. Plan address ranges up front. Fixing an overlap later means redesigning CIDRs, subnets, routes and security groups.</p>
+              </div>
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile green"><i data-lucide="route" aria-hidden="true"></i></span><h3>Private path to S3</h3></div>
+                <p>A <strong>VPC gateway endpoint</strong> keeps S3 and DynamoDB traffic on the provider network. Pair it with a bucket policy that allows only that VPC path and denies direct internet access.</p>
+              </div>
+            </div>
+
+            <div class="callout exam" role="note">
+              <i data-lucide="badge-check" aria-hidden="true"></i>
+              <div><strong>Exam rule:</strong> “Private instances need patches without public IPs” → <strong>private subnet + NAT Gateway + restrictive security groups</strong>. “Peering fails” → overlapping CIDRs; redesign to non-overlapping ranges and update routes and security groups.</div>
+            </div>
+            <div class="callout trap" role="note">
+              <i data-lucide="octagon-x" aria-hidden="true"></i>
+              <div><strong>Traps:</strong> “Assign public IPs so updates work,” “NAT is unnecessary when instances only need outbound updates,” or “just add more static routes when CIDRs overlap.” All wrong — NAT is exactly for outbound-only private access.</div>
+            </div>
+            <div class="callout note" role="note">
+              <i data-lucide="lightbulb" aria-hidden="true"></i>
+              <div><strong>Cost &amp; availability:</strong> NAT Gateways are billed, so many tiny VPCs each running their own NAT become expensive. Centralize or share NAT where routing allows, and keep gateways across Availability Zones for availability.</div>
+            </div>
+          </section>
+
+          <!-- 04 · SG vs NACL -->
+          <section class="lesson-section reveal" aria-labelledby="s2-rules">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">04</span>
+              <div class="section-head-text">
+                <p class="section-kicker">Two layers of traffic rules</p>
+                <h2 id="s2-rules" data-toc="Security groups vs NACLs">Security groups vs network ACLs</h2>
+              </div>
+              <span class="time-badge">5 min</span>
+            </div>
+
+            <p class="lead">Traffic to an instance must pass a <strong>subnet-level firewall</strong> and an <strong>instance-level firewall</strong>. The exam loves asking which layer does what.</p>
+
+            <div class="vs-board">
+              <div class="vs-card sg">
+                <span class="icon-tile"><i data-lucide="shield-check" aria-hidden="true"></i></span>
+                <h3>Security group</h3>
+                <span class="vs-sub">Instance / ENI level · Stateful · Allow only</span>
+                <ul>
+                  <li><i data-lucide="check" aria-hidden="true"></i> Attached to a resource's network interface — instances, load balancers, databases</li>
+                  <li><i data-lucide="check" aria-hidden="true"></i> <strong>Stateful:</strong> return traffic for an allowed request is allowed automatically</li>
+                  <li><i data-lucide="check" aria-hidden="true"></i> Allow rules only — no explicit deny; everything else is dropped</li>
+                  <li><i data-lucide="check" aria-hidden="true"></i> All rules are evaluated together before a decision</li>
+                </ul>
+              </div>
+              <div class="vs-card nacl">
+                <span class="icon-tile violet"><i data-lucide="fence" aria-hidden="true"></i></span>
+                <h3>Network ACL</h3>
+                <span class="vs-sub">Subnet level · Stateless · Allow + deny</span>
+                <ul>
+                  <li><i data-lucide="check" aria-hidden="true"></i> Guards an entire subnet — every resource inside it</li>
+                  <li><i data-lucide="check" aria-hidden="true"></i> <strong>Stateless:</strong> return traffic must be allowed separately, in both directions (including ephemeral ports)</li>
+                  <li><i data-lucide="check" aria-hidden="true"></i> Supports allow and deny rules</li>
+                  <li><i data-lucide="check" aria-hidden="true"></i> Rules are evaluated in order — lowest rule number first</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Compare</th><th>Security group</th><th>Network ACL</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Level</strong></td><td>Instance / ENI</td><td>Subnet</td></tr>
+                  <tr><td><strong>Stateful?</strong></td><td>Yes — return traffic is automatic</td><td>No — allow return traffic explicitly</td></tr>
+                  <tr><td><strong>Rules</strong></td><td>Allow only</td><td>Allow and deny</td></tr>
+                  <tr><td><strong>Order</strong></td><td>All rules evaluated together</td><td>Lowest rule number first</td></tr>
+                  <tr><td><strong>Exam cue</strong></td><td>“Which instance or database?”</td><td>“Which subnet?”</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout exam" role="note">
+              <i data-lucide="badge-check" aria-hidden="true"></i>
+              <div><strong>Exam rule:</strong> Intermittent connectivity → check <strong>both layers together</strong>. Use stateful security groups for instance access and stateless network ACLs for coarse subnet guardrails.</div>
+            </div>
+            <div class="callout trap" role="note">
+              <i data-lucide="octagon-x" aria-hidden="true"></i>
+              <div><strong>Traps:</strong> “NACLs are stateful,” “security groups can deny a specific IP,” “open SSH or database ports to 0.0.0.0/0 temporarily.” Wrong — SGs are stateful and allow-only; NACLs are stateless and support deny; keep admin ports closed to the internet.</div>
+            </div>
+          </section>
+
+          <!-- 05 · Edge security -->
+          <section class="lesson-section reveal" aria-labelledby="s2-edge">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">05</span>
+              <div class="section-head-text">
+                <p class="section-kicker">Closer to users, safer at the edge</p>
+                <h2 id="s2-edge" data-toc="CloudFront, Route 53, WAF">Edge security: CDN, DNS, WAF &amp; Shield</h2>
+              </div>
+              <span class="time-badge">5 min</span>
+            </div>
+
+            <p class="lead">Edge services put content and protection near the user. DNS sends users to the right endpoint, a CDN caches content, and a web application firewall stops attacks before they reach your origin.</p>
+
+            <div class="pipeline" role="img" aria-label="Request path: user to Route 53 DNS, to CloudFront edge with WAF, to a private S3 origin using Origin Access Control.">
+              <div class="pipe-node"><strong>User</strong><small>browser / mobile</small></div>
+              <span class="pipe-arrow" aria-hidden="true"><i data-lucide="arrow-right"></i></span>
+              <div class="pipe-node"><strong>Route 53</strong><small>DNS resolves the domain</small></div>
+              <span class="pipe-arrow" aria-hidden="true"><i data-lucide="arrow-right"></i></span>
+              <div class="pipe-node accent"><strong>CloudFront + WAF</strong><small>edge cache · TLS · Layer 7 rules</small></div>
+              <span class="pipe-arrow" aria-hidden="true"><i data-lucide="arrow-right"></i></span>
+              <div class="pipe-node private"><strong>Private S3 origin</strong><small>Block Public Access ON · OAC</small></div>
+            </div>
+
+            <div class="grid three mt-14">
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile"><i data-lucide="globe-2" aria-hidden="true"></i></span><h3>CloudFront + OAC</h3></div>
+                <p>CloudFront caches content at <strong>edge locations</strong> near users — lower latency, less origin load. Keep S3 <strong>Block Public Access ON</strong> and let CloudFront read it through <strong>Origin Access Control (OAC)</strong> plus a bucket policy that allows only that distribution.</p>
+              </div>
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile amber"><i data-lucide="route" aria-hidden="true"></i></span><h3>Route 53 routing</h3></div>
+                <p><strong>Weighted</strong> routing sends a small share of traffic to a new version, then increases it gradually — gradual rollouts with health checks and fast rollback. <strong>Latency</strong> sends users to the closest region; <strong>failover</strong> switches to a standby when health checks fail.</p>
+              </div>
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile rose"><i data-lucide="shield" aria-hidden="true"></i></span><h3>WAF vs Shield</h3></div>
+                <p><strong>AWS WAF</strong> filters HTTP/S at Layer 7: SQL injection, cross-site scripting, bad bots and rate-based rules. <strong>AWS Shield</strong> protects against DDoS. WAF uses managed rule groups plus tuned custom rules, with logging and false-positive monitoring.</p>
+              </div>
+            </div>
+
+            <div class="callout exam" role="note">
+              <i data-lucide="badge-check" aria-hidden="true"></i>
+              <div><strong>Exam rule:</strong> “S3 + CloudFront fails with Block Public Access” → keep Block Public Access ON, use <strong>OAC + bucket policy</strong> for CloudFront, invalidate the cache. “Website needs a private object link” → <strong>presigned URL</strong>. “Gradual rollout” → <strong>Route 53 weighted routing</strong>. “SQL injection” → <strong>WAF</strong>.</div>
+            </div>
+            <div class="callout trap" role="note">
+              <i data-lucide="octagon-x" aria-hidden="true"></i>
+              <div><strong>Trap:</strong> “Make the S3 bucket public so CloudFront can read it,” or “disable Block Public Access to improve cache hit ratio.” Wrong — keep the origin private with OAC; improve hit ratio with cache behaviors, TTLs and compression.</div>
+            </div>
+          </section>
+
+          <!-- 06 · Audit & tool decoder -->
+          <section class="lesson-section reveal" aria-labelledby="s2-audit">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">06</span>
+              <div class="section-head-text">
+                <p class="section-kicker">Prove it, then detect it</p>
+                <h2 id="s2-audit" data-toc="Audit &amp; security tools">Audit trail &amp; the security tool decoder</h2>
+              </div>
+              <span class="time-badge">5 min</span>
+            </div>
+
+            <p class="lead">Security is not only prevention. Auditors and responders need evidence of <strong>who did what, when and from where</strong> — plus services that detect threats and misconfiguration.</p>
+
+            <div class="diagram-shell">
+              <div class="diagram-hint"><i data-lucide="move-horizontal" aria-hidden="true"></i> Swipe the diagram sideways to see every branch</div>
+              <div class="diagram-scroll">
+                <pre class="mermaid" id="s2-tool-flow">
+flowchart TD
+  Q{"What is the scenario asking for?"}
+  Q -->|"Who can do what?"| IAM["IAM&lt;br/&gt;Who can do what?"]
+  Q -->|"Protect keys?"| KMS["KMS&lt;br/&gt;Keys + rotation + audit"]
+  Q -->|"Private subnet outbound?"| NAT["NAT Gateway&lt;br/&gt;Outbound only"]
+  Q -->|"Allow or deny traffic?"| RULES["SG vs NACL&lt;br/&gt;Stateful vs stateless"]
+  Q -->|"SQLi, XSS, Layer 7?"| WAF["WAF&lt;br/&gt;Managed + custom rules"]
+  Q -->|"Prove who changed what?"| CT["CloudTrail&lt;br/&gt;Audit + log validation"]
+  classDef question fill:#1e1b4b,stroke:#a78bfa,stroke-width:1.5px,color:#f5f3ff
+  classDef identity fill:#052e2b,stroke:#34d399,color:#d1fae5
+  classDef keys fill:#083344,stroke:#22d3ee,color:#cffafe
+  classDef net fill:#0c2a4d,stroke:#60a5fa,color:#dbeafe
+  classDef rules fill:#2e1065,stroke:#c084fc,color:#f3e8ff
+  classDef edge fill:#3b1d0a,stroke:#fbbf24,color:#fef3c7
+  classDef audit fill:#3b0d1f,stroke:#fb7185,color:#ffe4e6
+  class Q question
+  class IAM identity
+  class KMS keys
+  class NAT net
+  class RULES rules
+  class WAF edge
+  class CT audit
+                </pre>
+              </div>
+              <div class="diagram-caption"><i data-lucide="lightbulb" aria-hidden="true"></i> Decode the scenario to the service first — distractors usually swap two tools.</div>
+            </div>
+
+            <div class="tool-grid">
+              <div class="tool-card">
+                <span class="icon-tile"><i data-lucide="scroll-text" aria-hidden="true"></i></span>
+                <div><h3>CloudTrail</h3><p>Audit API calls — who did what, when, from where. Tamper-evident setup: organization trail + <strong>log file validation</strong> + central log account.</p></div>
+              </div>
+              <div class="tool-card">
+                <span class="icon-tile amber"><i data-lucide="activity" aria-hidden="true"></i></span>
+                <div><h3>CloudWatch</h3><p>Metrics, logs, dashboards and alarms. Answers “is it slow or failing right now?”</p></div>
+              </div>
+              <div class="tool-card">
+                <span class="icon-tile violet"><i data-lucide="clipboard-check" aria-hidden="true"></i></span>
+                <div><h3>AWS Config</h3><p>Resource configuration history and compliance rules. Answers “what changed, and is it compliant?”</p></div>
+              </div>
+              <div class="tool-card">
+                <span class="icon-tile rose"><i data-lucide="radar" aria-hidden="true"></i></span>
+                <div><h3>GuardDuty</h3><p>Threat detection — flags malicious or anomalous activity such as compromised credentials or crypto-mining.</p></div>
+              </div>
+              <div class="tool-card">
+                <span class="icon-tile green"><i data-lucide="scan-search" aria-hidden="true"></i></span>
+                <div><h3>Inspector</h3><p>Vulnerability scanning — finds software vulnerabilities and unintended network exposure in workloads.</p></div>
+              </div>
+              <div class="tool-card">
+                <span class="icon-tile blue"><i data-lucide="file-search" aria-hidden="true"></i></span>
+                <div><h3>Macie</h3><p>Sensitive-data discovery — finds and classifies data such as personal information stored in S3.</p></div>
+              </div>
+            </div>
+
+            <div class="callout exam" role="note">
+              <i data-lucide="badge-check" aria-hidden="true"></i>
+              <div><strong>Exam rule:</strong> Tamper-evident audit → <strong>organization CloudTrail trail + log file validation</strong>, logs delivered to a centralized, restricted account, with alarms on integrity failures. Log file validation lets you verify logs were not modified after delivery.</div>
+            </div>
+            <div class="callout trap" role="note">
+              <i data-lucide="octagon-x" aria-hidden="true"></i>
+              <div><strong>Traps:</strong> “Enable logging only during incidents,” “store trails in the same account with no validation,” “rotate S3 buckets so attackers cannot follow.” Wrong — audit logging must be continuous, tamper-evident and centralized.</div>
+            </div>
+          </section>
+
+          <!-- 07 · Data protection & backups -->
+          <section class="lesson-section reveal" aria-labelledby="s2-data">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">07</span>
+              <div class="section-head-text">
+                <p class="section-kicker">Plan for a leaked credential</p>
+                <h2 id="s2-data" data-toc="S3 protection &amp; backups">Protecting data &amp; backups</h2>
+              </div>
+              <span class="time-badge">5 min</span>
+            </div>
+
+            <p class="lead">Assume a credential will leak. Protect data in layers: keep public access blocked, restrict who can decrypt, and keep backup copies somewhere an attacker — or a regional outage — cannot reach.</p>
+
+            <div class="grid two mt-14">
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile"><i data-lucide="lock" aria-hidden="true"></i></span><h3>Keep S3 private by default</h3></div>
+                <p><strong>Block Public Access</strong> ON at account and bucket level. Use <strong>bucket policies</strong> (not ACLs) for least-privilege access, default encryption at rest and TLS in transit. A <strong>presigned URL</strong> gives temporary, time-limited access to one private object.</p>
+              </div>
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile violet"><i data-lucide="shield-check" aria-hidden="true"></i></span><h3>Backups that survive more</h3></div>
+                <p><strong>Versioning</strong> protects against overwrites and deletes. <strong>Cross-region replication</strong> survives a regional outage. A copy in a <strong>separate backup account</strong> with ownership override survives compromise of the production account.</p>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Control</th><th>Protects against</th><th>Key setting</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>S3 versioning</strong></td><td>Accidental or malicious delete / overwrite</td><td>Keep previous versions; manage cost with lifecycle rules</td></tr>
+                  <tr><td><strong>Cross-region replication</strong></td><td>A regional outage</td><td>Replicate to another region; keep versioning on</td></tr>
+                  <tr><td><strong>Cross-account backup</strong></td><td>Production-account compromise</td><td>Separate backup account; ownership override</td></tr>
+                  <tr><td><strong>Block Public Access + bucket policy</strong></td><td>Data exposure / exfiltration</td><td>Block Public Access ON; allow only OAC or a VPC endpoint, deny direct internet paths</td></tr>
+                  <tr><td><strong>KMS key policy</strong></td><td>Unauthorized decryption</td><td>Restrict decrypt to required roles; enable rotation</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout exam" role="note">
+              <i data-lucide="badge-check" aria-hidden="true"></i>
+              <div><strong>Exam rule:</strong> “Resilience against account compromise and regional failure” → cross-region replication into a <strong>separate backup account</strong>, versioning on and ownership override. “Limit S3 access paths to private networks” → <strong>VPC gateway endpoint + bucket policy</strong> allowing only the VPC and denying public paths.</div>
+            </div>
+            <div class="callout trap" role="note">
+              <i data-lucide="octagon-x" aria-hidden="true"></i>
+              <div><strong>Trap:</strong> “Same-account backups are enough,” or “lifecycle expiration replaces replication.” Wrong — account compromise can delete source and same-account backups, and lifecycle rules only transition or expire objects.</div>
+            </div>
+            <div class="callout tip" role="note">
+              <i data-lucide="circle-check" aria-hidden="true"></i>
+              <div><strong>Practical habit:</strong> test restores. A backup you have never restored is only a hope.</div>
+            </div>
+          </section>
+
+          <!-- 08 · Ten traps -->
+          <section class="lesson-section reveal" aria-labelledby="s2-traps">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">08</span>
+              <div class="section-head-text">
+                <p class="section-kicker">Recognise the wrong answers fast</p>
+                <h2 id="s2-traps" data-toc="10 traps to reject">Ten security traps to reject in MCQs</h2>
+              </div>
+              <span class="time-badge">4 min</span>
+            </div>
+
+            <p class="lead">Wrong options in security questions love absolutes — “disable encryption,” “make it public,” “open all traffic.” Learn to reject these ten instantly.</p>
+
+            <div class="trap-grid">
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">01</span><div><p class="trap-wrong">“The provider secures everything.”</p><p class="trap-right">Shared responsibility: provider secures <strong>OF</strong> the cloud; customer secures <strong>IN</strong> it — data, IAM, config, guest OS.</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">02</span><div><p class="trap-wrong">“Encrypt at rest OR in transit — one is enough.”</p><p class="trap-right">Sensitive data needs <strong>both</strong>: at rest for stored copies, in transit (TLS) for network paths.</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">03</span><div><p class="trap-wrong">“Hard-code keys, store plaintext key copies, or keep keys in a public bucket.”</p><p class="trap-right">Use <strong>KMS key policies + rotation + least privilege</strong>. Never commit secrets; use Secrets Manager.</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">04</span><div><p class="trap-wrong">“Open SSH, RDP or database ports to 0.0.0.0/0 — just for a while.”</p><p class="trap-right">Keep exposure minimal: bastions or Session Manager, security-group references, narrow CIDRs.</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">05</span><div><p class="trap-wrong">“Put app servers and databases in public subnets.”</p><p class="trap-right"><strong>Private subnets + NAT Gateway</strong> for outbound updates; only front ends and load balancers in public subnets.</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">06</span><div><p class="trap-wrong">“NACLs are stateful; security groups are stateless.”</p><p class="trap-right"><strong>SG = stateful, allow-only, instance level</strong> · <strong>NACL = stateless, allow + deny, subnet level</strong>.</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">07</span><div><p class="trap-wrong">“Overlapping CIDRs are fine — just add VPC peering.”</p><p class="trap-right">Peering needs <strong>non-overlapping CIDRs</strong>. Redesign address space, routes and security groups before connecting.</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">08</span><div><p class="trap-wrong">“Disable logging to cut noise; someone will spot tampering manually.”</p><p class="trap-right">Continuous <strong>organization CloudTrail + log file validation</strong> into a centralized, restricted account.</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">09</span><div><p class="trap-wrong">“Make the S3 bucket public so CloudFront can read it.”</p><p class="trap-right">Keep <strong>Block Public Access ON</strong>; use <strong>OAC + bucket policy</strong>. Presigned URLs are for temporary private access.</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">10</span><div><p class="trap-wrong">“Block all traffic or whitelist by trial and error to stop SQL injection.”</p><p class="trap-right"><strong>WAF managed + tuned custom rules + logging</strong>; watch false positives and keep rules updated.</p></div></div>
+            </div>
+
+            <h3 class="mt-22">One-line cues → answer</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Cue in the question</th><th>What it points to</th></tr></thead>
+                <tbody>
+                  <tr><td>“Temporary credentials for a workload”</td><td><strong>IAM role</strong> — not long-lived access keys</td></tr>
+                  <tr><td>“Corporate directory / single sign-on / joiner-mover-leaver”</td><td><strong>Identity federation</strong> with the corporate identity provider</td></tr>
+                  <tr><td>“Temporary access to a private object”</td><td><strong>S3 presigned URL</strong></td></tr>
+                  <tr><td>“Private path to S3, no internet”</td><td><strong>VPC gateway endpoint</strong> + bucket policy</td></tr>
+                  <tr><td>“Outbound patches without public IPs”</td><td><strong>NAT Gateway</strong> in a public subnet</td></tr>
+                  <tr><td>“Tamper-evident audit across accounts”</td><td><strong>Organization CloudTrail + log file validation</strong> + central account</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 09 · Notebook summary -->
+          <section class="lesson-section reveal" aria-labelledby="s2-summary">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">09</span>
+              <div class="section-head-text">
+                <p class="section-kicker">Your one-page recall sheet</p>
+                <h2 id="s2-summary" data-toc="Notebook summary">Notebook summary — copy this</h2>
+              </div>
+              <span class="time-badge">2 min</span>
+            </div>
+
+            <p class="lead">If you remember only ten lines from Hour 2, make them these.</p>
+            <div class="summary-wrap">
+              <div class="summary-inner">
+                <div class="summary-top">
+                  <h3>Hour 02 · Security + Networking</h3>
+                  <button class="btn btn-soft btn-sm" type="button" data-copy-summary><i data-lucide="copy" aria-hidden="true"></i> Copy summary</button>
+                </div>
+                <ol class="summary-list" data-summary-list>
+                  <li><strong>Shared responsibility:</strong> provider secures <strong>OF</strong> the cloud; customer secures <strong>IN</strong> the cloud — data, identities, permissions, configurations and guest OS.</li>
+                  <li><strong>Least privilege:</strong> grant only the permissions a task needs → smaller blast radius. Explicit <strong>Deny</strong> overrides Allow; no allow means implicit deny.</li>
+                  <li><strong>IAM roles + federation:</strong> prefer temporary role credentials and corporate single sign-on over long-lived access keys. Lock the root user away with MFA.</li>
+                  <li><strong>Encrypt both ways:</strong> sensitive data needs encryption <strong>at rest and in transit</strong>. <strong>KMS</strong> centralizes keys with rotation, auditing and key policies; never hard-code secrets.</li>
+                  <li><strong>VPC:</strong> public subnet route → <strong>Internet Gateway</strong>; private subnet route → <strong>NAT Gateway</strong> (outbound only, no public IPs). A <strong>VPC gateway endpoint</strong> gives private S3 access.</li>
+                  <li><strong>CIDR planning:</strong> VPC peering needs non-overlapping CIDRs — plan before deploying. Fixing an overlap means redesigning subnets, routes and security groups.</li>
+                  <li><strong>SG vs NACL:</strong> security group = instance/ENI level, <strong>stateful</strong>, allow-only · network ACL = subnet level, <strong>stateless</strong>, allow + deny, rules evaluated in order.</li>
+                  <li><strong>Edge:</strong> <strong>CloudFront</strong> caches at edge locations; keep S3 private with <strong>Block Public Access ON + OAC + bucket policy</strong>. <strong>Route 53 weighted</strong> = gradual rollouts. <strong>WAF</strong> = Layer 7 (SQLi/XSS); <strong>Shield</strong> = DDoS.</li>
+                  <li><strong>Evidence &amp; tools:</strong> <strong>CloudTrail</strong> = API audit trail; use an organization trail + <strong>log file validation</strong> + a centralized account. CloudWatch = metrics/logs/alarms · Config = configuration compliance · GuardDuty = threat detection.</li>
+                  <li><strong>Backups:</strong> versioning → overwrite protection · cross-region replication → regional failure · separate backup account + ownership override → account compromise. Cross-account, cross-region, and test restores.</li>
+                </ol>
+              </div>
+            </div>
+          </section>
+
+          <!-- 10 · Self-test -->
+          <section class="lesson-section reveal" aria-labelledby="s2-quiz">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">10</span>
+              <div class="section-head-text">
+                <p class="section-kicker">Check yourself before Hour 3</p>
+                <h2 id="s2-quiz" data-toc="Self-test: 10 questions">Self-test — 10 questions</h2>
+              </div>
+              <span class="time-badge">6 min</span>
+            </div>
+
+            <div class="quiz-mount" data-quiz="2"></div>
+          </section>
+
+          <!-- Completion -->
+          <div class="completion-card reveal">
+            <div class="completion-copy">
+              <p class="eyebrow">Finish line</p>
+              <h3>Finished Hour 2?</h3>
+              <p>Mark it complete and update your sprint progress. Next up: <strong>Hour 3 — Storage, Databases, Compute &amp; Integration</strong>, added as a new page when you are ready.</p>
+            </div>
+            <div class="completion-actions">
+              <button class="btn btn-primary" type="button" data-complete-hour="2" aria-pressed="false"><i data-lucide="check-circle" aria-hidden="true"></i> Mark Hour 2 complete</button>
+              <a class="btn btn-soft" href="#sprint-roadmap">Sprint map <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============================== ROADMAP ============================== -->
+    <section class="roadmap" id="sprint-roadmap" aria-labelledby="roadmap-title">
+      <div class="roadmap-head reveal">
+        <div>
+          <p class="eyebrow">Sprint roadmap</p>
+          <h2 id="roadmap-title">Your 10-hour sprint map</h2>
+          <p data-roadmap-copy>Hours 1–2 are live. Each next hour gets its own page as you finish the previous one — same theme, same layout, one new set of notes and diagrams.</p>
+        </div>
+        <span class="pill violet"><i data-lucide="lock" aria-hidden="true" style="width:11px;height:11px"></i> <span data-roadmap-queued>8 hours queued</span></span>
+      </div>
+      <div class="roadmap-grid" id="roadmapGrid"></div>
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span class="footer-brand"><i data-lucide="cloud" aria-hidden="true"></i> 10-Hour Cloud Sprint · India Skills 2027</span>
+      <span class="footer-meta"><span data-live-footer>2 of 10 hours live</span><span class="footer-dot" aria-hidden="true"></span><span>District Level MCQ Prep</span></span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top" title="Back to top"><i data-lucide="arrow-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="assets/js/sprint-data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
