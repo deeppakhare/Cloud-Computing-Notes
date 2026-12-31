@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cloud Computing 10-Hour Sprint — India Skills 2027 District Level MCQ notes. Hour 1: Cloud Foundations.">
+  <meta name="theme-color" content="#060a14">
+  <meta name="color-scheme" content="dark light">
+  <title>Hour 01 · Cloud Foundations — 10-Hour Cloud Sprint</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2367e8f9'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='24' height='24' rx='6' fill='url(%23g)'/%3E%3Cpath d='M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z' fill='none' stroke='%23041018' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <!-- Avoid theme flash + mark JS as available -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cloud-sprint-theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+      } catch (e) {}
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- ===== Embedded styles · single-file universal study page ===== -->
+  <style>
+/* ==========================================================================
+   Cloud Computing · 10-Hour Sprint — universal study page
+   One stylesheet for every hour. Theme tokens switch with [data-theme].
+   ========================================================================== */
+
+:root {
+  --font-display: "Sora", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --maxw: 1240px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #060a14;
+  --surface: rgba(13, 21, 40, 0.78);
+  --surface-solid: #0d1528;
+  --surface-2: rgba(20, 32, 58, 0.72);
+  --surface-3: #16223c;
+  --text: #f3f7ff;
+  --body: #c3d0e8;
+  --muted: #92a4c4;
+  --faint: #6f82a6;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.3);
+  --header-bg: rgba(6, 10, 20, 0.74);
+  --cyan: #22d3ee;
+  --cyan-bg: rgba(34, 211, 238, 0.11);
+  --violet: #a78bfa;
+  --violet-bg: rgba(167, 139, 250, 0.13);
+  --amber: #fbbf24;
+  --amber-bg: rgba(251, 191, 36, 0.11);
+  --rose: #fb7185;
+  --rose-bg: rgba(251, 113, 133, 0.11);
+  --green: #34d399;
+  --green-bg: rgba(52, 211, 153, 0.11);
+  --blue: #60a5fa;
+  --blue-bg: rgba(96, 165, 250, 0.12);
+  --shadow-soft: 0 18px 50px rgba(0, 0, 0, 0.24);
+  --shadow-strong: 0 28px 70px rgba(0, 0, 0, 0.38);
+  --orb-1: rgba(124, 58, 237, 0.28);
+  --orb-2: rgba(34, 211, 238, 0.17);
+  --orb-3: rgba(251, 191, 36, 0.09);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f7ff;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-solid: #ffffff;
+  --surface-2: rgba(241, 245, 255, 0.9);
+  --surface-3: #e8eeff;
+  --text: #0f172a;
+  --body: #334155;
+  --muted: #566580;
+  --faint: #7888a4;
+  --border: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.2);
+  --header-bg: rgba(248, 250, 255, 0.84);
+  --cyan: #0891b2;
+  --cyan-bg: rgba(8, 145, 178, 0.1);
+  --violet: #7c3aed;
+  --violet-bg: rgba(124, 58, 237, 0.09);
+  --amber: #b45309;
+  --amber-bg: rgba(217, 119, 6, 0.1);
+  --rose: #e11d48;
+  --rose-bg: rgba(225, 29, 72, 0.08);
+  --green: #059669;
+  --green-bg: rgba(5, 150, 105, 0.09);
+  --blue: #2563eb;
+  --blue-bg: rgba(37, 99, 235, 0.09);
+  --shadow-soft: 0 16px 44px rgba(30, 41, 59, 0.08);
+  --shadow-strong: 0 28px 70px rgba(30, 41, 59, 0.16);
+  --orb-1: rgba(124, 58, 237, 0.16);
+  --orb-2: rgba(8, 145, 178, 0.14);
+  --orb-3: rgba(217, 119, 6, 0.1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--body);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(900px 520px at 88% -8%, var(--orb-1), transparent 64%),
+    radial-gradient(820px 520px at -6% 18%, var(--orb-2), transparent 62%),
+    radial-gradient(700px 480px at 55% 110%, var(--orb-3), transparent 65%),
+    var(--bg);
+}
+img, svg { display: block; }
+a { color: var(--cyan); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+button { font: inherit; }
+h1, h2, h3, h4 { font-family: var(--font-display); color: var(--text); margin: 0; }
+p { margin: 0 0 12px; }
+p:last-child { margin-bottom: 0; }
+::selection { background: var(--violet-bg); color: var(--text); }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+
+.shell { width: min(var(--maxw), calc(100% - 40px)); margin-inline: auto; }
+.ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.ambient .orb { position: absolute; border-radius: 50%; filter: blur(110px); opacity: 0.55; }
+.ambient .orb-1 { width: 360px; height: 360px; top: 8%; right: -140px; background: var(--orb-1); }
+.ambient .orb-2 { width: 300px; height: 300px; top: 52%; left: -160px; background: var(--orb-2); }
+.ambient .orb-3 { width: 280px; height: 280px; bottom: -100px; right: 22%; background: var(--orb-3); }
+
+.skip-link {
+  position: fixed; top: -60px; left: 16px; z-index: 200;
+  padding: 10px 16px; border-radius: 10px;
+  background: var(--cyan); color: #041018; font-weight: 700; text-decoration: none;
+  transition: top 0.2s ease;
+}
+.skip-link:focus { top: 12px; }
+
+.scroll-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 90; pointer-events: none; }
+.scroll-progress span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--violet), var(--amber)); box-shadow: 0 0 14px var(--cyan); transition: width 0.08s linear; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 70;
+  background: var(--header-bg);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 70px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); min-width: 0; }
+.brand-mark {
+  flex: 0 0 auto; width: 42px; height: 42px; border-radius: 14px;
+  display: grid; place-items: center; color: #041018;
+  background: linear-gradient(135deg, #67e8f9, #818cf8 55%, #c084fc);
+  box-shadow: 0 10px 26px rgba(34, 211, 238, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.brand-mark svg { width: 22px; height: 22px; }
+.brand-copy { display: flex; flex-direction: column; min-width: 0; }
+.brand-copy strong { font-family: var(--font-display); font-size: 0.94rem; line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; }
+.brand-copy small { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
+.header-actions { display: flex; align-items: center; gap: 9px; flex: 0 0 auto; }
+.header-pill {
+  display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px;
+  border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 0.72rem; font-weight: 600; color: var(--muted); white-space: nowrap;
+}
+.header-pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px var(--green-bg); }
+.icon-btn {
+  width: 42px; height: 42px; display: grid; place-items: center;
+  border-radius: 13px; border: 1px solid var(--border); background: var(--surface-2);
+  color: var(--text); cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.icon-btn:hover { transform: translateY(-2px); border-color: var(--cyan); background: var(--cyan-bg); }
+.icon-btn svg { width: 18px; height: 18px; }
+.theme-icon { display: grid; place-items: center; }
+html[data-theme="dark"] .theme-icon.sun { display: none; }
+html[data-theme="light"] .theme-icon.moon { display: none; }
+
+/* ---------- Sprint map / stepper ---------- */
+.sprint-map {
+  margin-top: 26px; padding: 18px 22px 20px;
+  border: 1px solid var(--border); border-radius: 22px;
+  background: var(--surface); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-soft);
+}
+.sprint-map-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--cyan); margin: 0; }
+.sprint-count { font-size: 0.76rem; color: var(--muted); font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+.sprint-count b { color: var(--text); }
+.stepper-scroll { overflow-x: auto; padding: 4px 2px 4px; scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+.stepper { display: grid; grid-template-columns: repeat(10, minmax(66px, 1fr)); min-width: 760px; }
+.step {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 2px 4px; border: 0; background: none; color: inherit; text-align: center; cursor: pointer;
+}
+.step:not(:first-child)::before {
+  content: ""; position: absolute; top: 18px; right: 50%; width: 100%; height: 2px;
+  background: var(--border); z-index: 0; transition: background 0.25s ease;
+}
+.step.completed::before { background: linear-gradient(90deg, var(--green), var(--cyan)); }
+.step-dot {
+  position: relative; z-index: 1; width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center; border: 1px solid var(--border-strong);
+  background: var(--surface-solid); color: var(--muted);
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.step-label { font-size: 0.68rem; font-weight: 600; line-height: 1.25; color: var(--faint); }
+.step.unlocked:not(.active) .step-dot:hover { border-color: var(--cyan); color: var(--text); transform: translateY(-2px); }
+.step.active .step-dot {
+  background: linear-gradient(135deg, #22d3ee, #818cf8 55%, #a78bfa); color: #041018; border-color: transparent;
+  transform: scale(1.08); box-shadow: 0 0 0 5px var(--cyan-bg), 0 10px 24px rgba(34, 211, 238, 0.24);
+}
+.step.active .step-label { color: var(--text); }
+.step.completed .step-dot { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+.step.completed .step-label { color: var(--green); }
+.step.locked { cursor: not-allowed; }
+.step.locked .step-dot { border-style: dashed; opacity: 0.72; background: transparent; }
+.step.locked .step-label { opacity: 0.75; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 11px 20px; border-radius: 999px;
+  border: 1px solid transparent; text-decoration: none; cursor: pointer;
+  font-family: var(--font-body); font-size: 0.86rem; font-weight: 700; line-height: 1.2;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.btn svg { width: 17px; height: 17px; flex: 0 0 auto; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.btn-primary {
+  color: #041018; background: linear-gradient(135deg, #67e8f9, #818cf8 58%, #c084fc);
+  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+.btn-primary:hover { box-shadow: 0 16px 36px rgba(99, 102, 241, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.42); }
+.btn-ghost { color: #f8fbff; background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.2); backdrop-filter: blur(8px); }
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.13); border-color: rgba(255, 255, 255, 0.36); }
+.btn-soft { color: var(--text); background: var(--surface-2); border-color: var(--border); }
+.btn-soft:hover { border-color: var(--cyan); background: var(--cyan-bg); }
+.btn-sm { min-height: 36px; padding: 8px 14px; font-size: 0.76rem; }
+.btn.is-done { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+
+/* ---------- Hero (always an “ink” panel, both themes) ---------- */
+.hour-panel { padding-top: 0; }
+.hour-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(290px, 0.68fr); gap: 32px; align-items: center;
+  margin-top: 26px; padding: clamp(28px, 4.2vw, 54px);
+  border-radius: var(--radius-xl); border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f8faff;
+  background:
+    radial-gradient(680px 360px at 88% 12%, rgba(139, 92, 246, 0.48), transparent 64%),
+    radial-gradient(560px 340px at 2% 100%, rgba(34, 211, 238, 0.3), transparent 64%),
+    linear-gradient(135deg, #080e20 0%, #0f1a3a 52%, #1b1747 100%);
+  box-shadow: 0 34px 90px rgba(2, 6, 23, 0.42);
+}
+.hour-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(circle at 62% 42%, #000, transparent 74%);
+  mask-image: radial-gradient(circle at 62% 42%, #000, transparent 74%);
+}
+.hour-hero::after {
+  content: ""; position: absolute; z-index: -1; width: 420px; height: 420px; right: -130px; top: -190px;
+  border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 0 0 42px rgba(255, 255, 255, 0.025), 0 0 0 96px rgba(255, 255, 255, 0.018);
+}
+.hero-copy { position: relative; z-index: 2; min-width: 0; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 9px; flex-wrap: wrap;
+  padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07); backdrop-filter: blur(10px);
+  font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #dbe7ff;
+}
+.hero-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: #67e8f9; box-shadow: 0 0 0 4px rgba(103, 232, 249, 0.16); }
+.hero-badge .sep { opacity: 0.45; }
+.hero-copy h1 {
+  margin: 18px 0 16px; color: #ffffff;
+  font-size: clamp(2.5rem, 5.4vw, 4.65rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance;
+}
+.gradient-text { background: linear-gradient(100deg, #67e8f9 0%, #a5b4fc 48%, #e879f9 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-copy .hero-sub { max-width: 60ch; margin: 0 0 22px; color: #bdcbea; font-size: clamp(0.96rem, 1.3vw, 1.06rem); line-height: 1.65; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.hero-stat {
+  display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(7, 13, 30, 0.45);
+  font-size: 0.75rem; font-weight: 600; color: #e3ecff;
+}
+.hero-stat svg { width: 14px; height: 14px; color: #67e8f9; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.hero-visual { position: relative; z-index: 1; display: grid; place-items: center; min-height: 330px; }
+.hero-orbit { position: absolute; border-radius: 50%; border: 1px dashed rgba(255, 255, 255, 0.16); pointer-events: none; }
+.hero-orbit.one { width: 310px; height: 310px; }
+.hero-orbit.two { width: 390px; height: 390px; border-color: rgba(255, 255, 255, 0.09); }
+.blueprint-card {
+  position: relative; z-index: 2; width: min(100%, 320px); padding: 18px;
+  border-radius: 22px; border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(160deg, rgba(17, 29, 62, 0.88), rgba(11, 18, 42, 0.82));
+  box-shadow: 0 26px 60px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px); transform: rotate(1.2deg);
+}
+.blueprint-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: #8fa4cb; }
+.blueprint-top strong { color: #67e8f9; font-weight: 600; }
+.cloud-chip { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-radius: 15px; background: linear-gradient(135deg, rgba(34, 211, 238, 0.17), rgba(129, 140, 248, 0.17)); border: 1px solid rgba(103, 232, 249, 0.26); }
+.cloud-chip .bubble { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg, #67e8f9, #a78bfa); color: #071021; flex: 0 0 auto; }
+.cloud-chip .bubble svg { width: 22px; height: 22px; }
+.cloud-chip strong { display: block; font-family: var(--font-display); font-size: 0.92rem; color: #fff; line-height: 1.25; }
+.cloud-chip small { display: block; font-size: 0.68rem; color: #a9bbdd; margin-top: 2px; }
+.blueprint-list { display: grid; gap: 7px; margin: 13px 0 0; padding: 0; list-style: none; }
+.blueprint-list li { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.07); font-size: 0.76rem; color: #d4e0f7; font-weight: 500; }
+.blueprint-list .num { font-family: var(--font-mono); font-size: 0.6rem; color: #67e8f9; flex: 0 0 auto; }
+.blueprint-list .ok { margin-left: auto; width: 15px; height: 15px; border-radius: 50%; display: grid; place-items: center; background: rgba(52, 211, 153, 0.16); color: #6ee7b7; flex: 0 0 auto; }
+.blueprint-list .ok svg { width: 10px; height: 10px; }
+.float-chip {
+  position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.17); background: rgba(9, 16, 38, 0.86); backdrop-filter: blur(12px);
+  font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600; color: #edf4ff; box-shadow: 0 14px 34px rgba(2, 6, 23, 0.4); white-space: nowrap;
+}
+.float-chip svg { width: 13px; height: 13px; color: #fbbf24; }
+.float-chip.chip-a { top: -30px; left: -26px; animation: floatY 5s ease-in-out infinite; }
+.float-chip.chip-b { bottom: -30px; right: -22px; animation: floatY 6s ease-in-out -2s infinite; }
+.float-chip.chip-b svg { color: #fb7185; }
+@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+/* ---------- Reading layout + sidebar ---------- */
+.hour-layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 26px; }
+.sidebar { position: sticky; top: 92px; display: flex; flex-direction: column; gap: 14px; }
+.side-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px 14px;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--shadow-soft);
+}
+.side-title { display: flex; align-items: center; gap: 7px; margin: 0 0 10px 4px; font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
+.side-title svg { width: 13px; height: 13px; color: var(--cyan); }
+.toc { display: flex; flex-direction: column; gap: 2px; }
+.toc-link { display: flex; align-items: flex-start; gap: 8px; padding: 7px 9px; border-radius: 10px; color: var(--muted); text-decoration: none; font-size: 0.79rem; font-weight: 500; line-height: 1.4; transition: background 0.2s ease, color 0.2s ease; }
+.toc-link .toc-num { flex: 0 0 auto; margin-top: 1px; font-family: var(--font-mono); font-size: 0.6rem; color: var(--faint); font-weight: 600; }
+.toc-link:hover { color: var(--text); background: var(--surface-2); }
+.toc-link.active { color: var(--text); background: var(--cyan-bg); }
+.toc-link.active .toc-num { color: var(--cyan); }
+.checklist { display: flex; flex-direction: column; gap: 2px; }
+.check-item { display: flex; align-items: flex-start; gap: 9px; padding: 6px 5px; border-radius: 8px; font-size: 0.78rem; line-height: 1.45; color: var(--muted); cursor: pointer; transition: color 0.2s ease; }
+.check-item:hover { color: var(--text); }
+.check-item input {
+  -webkit-appearance: none; appearance: none;
+  flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0;
+  display: inline-grid; place-content: center;
+  border-radius: 5px; border: 1.5px solid var(--border-strong); background: var(--surface);
+  cursor: pointer; transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+.check-item input::before {
+  content: ""; width: 10px; height: 10px; transform: scale(0); transition: transform 0.14s ease;
+  background: var(--bg);
+  clip-path: polygon(14% 44%, 0 65%, 38% 100%, 100% 16%, 84% 0%, 36% 68%);
+}
+.check-item:hover input { border-color: var(--cyan); }
+.check-item input:checked { background: var(--cyan); border-color: var(--cyan); }
+.check-item input:checked::before { transform: scale(1); }
+.check-item.checked span { color: var(--faint); text-decoration: line-through; text-decoration-color: var(--border-strong); }
+.side-progress { margin-top: 10px; padding: 9px 10px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--border); font-size: 0.72rem; color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.side-progress strong { color: var(--cyan); font-family: var(--font-mono); }
+
+/* ---------- Lesson sections ---------- */
+.lesson { min-width: 0; }
+.lesson-section {
+  position: relative; margin-bottom: 22px; padding: clamp(22px, 3vw, 34px);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  scroll-margin-top: 94px;
+}
+.section-head { display: flex; align-items: flex-start; gap: 13px; margin-bottom: 16px; }
+.section-index {
+  flex: 0 0 auto; width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center;
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--cyan);
+  background: var(--cyan-bg); border: 1px solid var(--border);
+}
+.section-head-text { flex: 1; min-width: 0; }
+.section-kicker { margin: 0 0 2px; font-family: var(--font-mono); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
+h2 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.2; letter-spacing: -0.03em; text-wrap: balance; }
+.time-badge { flex: 0 0 auto; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600; color: var(--muted); white-space: nowrap; margin-top: 3px; }
+h3 { font-size: 1.02rem; line-height: 1.35; letter-spacing: -0.015em; }
+.lead { font-size: 1.03rem; line-height: 1.65; color: var(--text); font-weight: 500; }
+strong { color: var(--text); font-weight: 700; }
+.small-note { font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
+.mt-8 { margin-top: 8px; } .mt-14 { margin-top: 14px; } .mt-18 { margin-top: 18px; } .mt-22 { margin-top: 22px; }
+.grid { display: grid; gap: 13px; }
+.grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; font-family: var(--font-mono); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.04em; line-height: 1.3; white-space: nowrap; border: 1px solid transparent; }
+.pill.cyan { color: var(--cyan); background: var(--cyan-bg); border-color: var(--border); }
+.pill.violet { color: var(--violet); background: var(--violet-bg); border-color: var(--border); }
+.pill.amber { color: var(--amber); background: var(--amber-bg); border-color: var(--border); }
+.pill.rose { color: var(--rose); background: var(--rose-bg); border-color: var(--border); }
+.pill.green { color: var(--green); background: var(--green-bg); border-color: var(--border); }
+.pill.blue { color: var(--blue); background: var(--blue-bg); border-color: var(--border); }
+
+.mini-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 17px; transition: transform 0.2s ease, border-color 0.2s ease; }
+.mini-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+.mini-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.mini-head h3 { margin: 0; font-size: 0.94rem; }
+.mini-card p, .mini-card li { font-size: 0.86rem; line-height: 1.56; color: var(--body); }
+.mini-card p { margin: 0; }
+.mini-card ul { margin: 8px 0 0; padding-left: 17px; display: flex; flex-direction: column; gap: 4px; }
+.icon-tile { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: var(--cyan-bg); color: var(--cyan); }
+.icon-tile svg { width: 18px; height: 18px; }
+.icon-tile.violet { background: var(--violet-bg); color: var(--violet); }
+.icon-tile.amber { background: var(--amber-bg); color: var(--amber); }
+.icon-tile.rose { background: var(--rose-bg); color: var(--rose); }
+.icon-tile.green { background: var(--green-bg); color: var(--green); }
+.icon-tile.blue { background: var(--blue-bg); color: var(--blue); }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip { padding: 4px 8px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600; color: var(--muted); line-height: 1.4; }
+
+.callout { display: flex; align-items: flex-start; gap: 11px; margin-top: 15px; padding: 13px 15px; border-radius: 14px; border: 1px solid var(--border); border-left: 3px solid var(--cyan); background: var(--cyan-bg); font-size: 0.86rem; line-height: 1.56; color: var(--body); }
+.callout svg { flex: 0 0 auto; width: 17px; height: 17px; margin-top: 2px; color: var(--cyan); }
+.callout strong { color: var(--text); }
+.callout.trap { border-left-color: var(--rose); background: var(--rose-bg); }
+.callout.trap svg { color: var(--rose); }
+.callout.tip { border-left-color: var(--green); background: var(--green-bg); }
+.callout.tip svg { color: var(--green); }
+.callout.note { border-left-color: var(--amber); background: var(--amber-bg); }
+.callout.note svg { color: var(--amber); }
+
+/* Markdown-ish content tables */
+.table-wrap { overflow-x: auto; margin-top: 13px; border: 1px solid var(--border); border-radius: 15px; background: var(--surface-2); scrollbar-width: thin; }
+table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 0.85rem; }
+th, td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); line-height: 1.5; }
+th { font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: var(--surface); }
+td { color: var(--body); }
+td strong { color: var(--text); }
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: var(--cyan-bg); }
+
+/* ---------- CapEx → OpEx shift flow ---------- */
+.shift-flow { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.shift-lane { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 13px 15px; border-radius: 16px; border: 1px solid var(--border); border-left: 3px solid var(--border-strong); background: var(--surface-2); }
+.shift-lane.old { border-left-color: var(--rose); }
+.shift-lane.new { border-left-color: var(--green); }
+.lane-tag { flex: 0 0 auto; min-width: 128px; font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.flow-nodes { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; flex: 1; min-width: 0; }
+.flow-node { padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-solid); font-size: 0.8rem; font-weight: 600; color: var(--text); line-height: 1.35; }
+.flow-nodes b { color: var(--faint); font-weight: 500; font-size: 0.8rem; }
+.shift-arrow { display: grid; place-items: center; color: var(--cyan); height: 18px; }
+.shift-arrow svg { width: 17px; height: 17px; }
+
+/* ---------- Shared responsibility board ---------- */
+.resp-board { display: grid; grid-template-columns: 1fr auto 1fr; gap: 11px; align-items: stretch; margin-top: 14px; }
+.resp-card { padding: 17px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface-2); }
+.resp-card.provider { border-top: 3px solid var(--cyan); }
+.resp-card.customer { border-top: 3px solid var(--violet); }
+.resp-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.resp-head h3 { margin: 0; font-size: 0.95rem; line-height: 1.3; }
+.resp-head small { display: block; margin-top: 2px; font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+.resp-card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.resp-card li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.84rem; line-height: 1.48; color: var(--body); }
+.resp-card li svg { flex: 0 0 auto; width: 14px; height: 14px; margin-top: 3px; color: var(--green); }
+.resp-bridge { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 0 2px; text-align: center; font-family: var(--font-mono); font-size: 0.56rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--faint); line-height: 1.4; }
+.resp-bridge svg { width: 18px; height: 18px; color: var(--cyan); }
+
+/* ---------- Service models ---------- */
+.model-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; margin-top: 14px; }
+.model-card { display: flex; flex-direction: column; padding: 18px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface-2); position: relative; overflow: hidden; }
+.model-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--cyan), var(--violet)); opacity: 0.8; }
+.model-card.paas::before { background: linear-gradient(90deg, var(--violet), #e879f9); }
+.model-card.saas::before { background: linear-gradient(90deg, var(--green), var(--cyan)); }
+.model-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.model-top h3 { margin: 0; font-size: 1.05rem; }
+.model-card > p { font-size: 0.85rem; line-height: 1.55; color: var(--body); }
+.model-lists { display: grid; gap: 8px; margin-top: 12px; }
+.model-list { padding: 10px 11px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface); }
+.model-list small { display: block; margin-bottom: 4px; font-family: var(--font-mono); font-size: 0.58rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--faint); }
+.model-list p { margin: 0; font-size: 0.8rem; line-height: 1.45; color: var(--body); }
+.ownership { margin-top: auto; padding-top: 14px; }
+.ownership-label { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-family: var(--font-mono); font-size: 0.58rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--faint); }
+.ownership-bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: var(--border); }
+.ownership-bar .you { background: linear-gradient(90deg, var(--cyan), #38bdf8); }
+.ownership-bar .provider { background: linear-gradient(90deg, var(--violet), #e879f9); }
+
+/* ---------- Global infrastructure ---------- */
+.geo-wrap { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.55fr); gap: 13px; margin-top: 14px; }
+.geo-region { padding: 17px; border-radius: var(--radius-md); border: 1px dashed rgba(34, 211, 238, 0.42); background: linear-gradient(135deg, var(--cyan-bg), transparent 75%); }
+.geo-title { display: flex; align-items: center; gap: 7px; margin-bottom: 11px; font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cyan); }
+.geo-title svg { width: 14px; height: 14px; }
+.geo-azs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.geo-az { padding: 13px 9px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-solid); text-align: center; }
+.geo-az svg { width: 20px; height: 20px; margin: 0 auto 6px; color: var(--cyan); }
+.geo-az strong { display: block; font-family: var(--font-display); font-size: 0.84rem; color: var(--text); line-height: 1.25; }
+.geo-az span { display: block; margin-top: 3px; font-size: 0.68rem; line-height: 1.35; color: var(--muted); }
+.geo-note { display: flex; align-items: center; gap: 7px; margin-top: 11px; font-size: 0.76rem; line-height: 1.45; color: var(--muted); }
+.geo-note svg { flex: 0 0 auto; width: 14px; height: 14px; color: var(--green); }
+.geo-edge { display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 17px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface-2); }
+.geo-edge h3 { margin: 4px 0 0; font-size: 0.92rem; line-height: 1.3; }
+.geo-edge p { margin: 0; font-size: 0.8rem; line-height: 1.5; color: var(--body); }
+.geo-edge .chip-row { margin-top: 4px; }
+
+/* ---------- Pillars ---------- */
+.pillar-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.pillar-card { padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface-2); transition: transform 0.2s ease, border-color 0.2s ease; }
+.pillar-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+.pillar-top { display: flex; align-items: center; gap: 9px; margin-bottom: 7px; }
+.pillar-top h3 { margin: 0; font-size: 0.9rem; line-height: 1.25; }
+.pillar-card > p { margin: 0 0 8px; font-size: 0.82rem; line-height: 1.5; color: var(--body); }
+.trigger-label { display: block; margin-bottom: 2px; font-family: var(--font-mono); font-size: 0.56rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--faint); }
+.trigger-text { display: block; font-size: 0.76rem; line-height: 1.45; color: var(--muted); }
+
+/* ---------- Scaling visual ---------- */
+.scale-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin-top: 14px; }
+.scale-panel { padding: 17px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface-2); }
+.scale-panel h3 { margin: 8px 0 3px; font-size: 0.98rem; }
+.scale-panel > p { margin: 0; font-size: 0.84rem; line-height: 1.5; color: var(--body); }
+.scale-demo { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 108px; margin: 11px 0; padding: 13px 10px; border-radius: 14px; border: 1px dashed var(--border-strong); background: var(--surface); overflow: hidden; }
+.server-node { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-width: 64px; padding: 9px 10px; border-radius: 11px; border: 1px solid var(--border-strong); background: var(--surface-2); font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600; color: var(--muted); line-height: 1.2; }
+.server-node .bar { display: block; height: 5px; width: 38px; border-radius: 999px; background: var(--cyan); opacity: 0.65; }
+.server-node.big { border-color: var(--cyan); background: var(--cyan-bg); color: var(--text); box-shadow: 0 8px 22px rgba(34, 211, 238, 0.14); }
+.server-node.big .bar { height: 14px; width: 54px; opacity: 1; }
+.server-node.cluster { padding: 8px 7px; min-width: 48px; }
+.server-node.cluster .bar { width: 26px; }
+.node-group { display: flex; align-items: center; gap: 6px; }
+.demo-arrow { display: grid; place-items: center; flex: 0 0 auto; color: var(--faint); }
+.demo-arrow svg { width: 17px; height: 17px; }
+.cache-chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); font-family: var(--font-mono); font-size: 0.62rem; font-weight: 600; color: var(--violet); }
+
+/* ---------- Decision diagram / Mermaid ---------- */
+.diagram-shell { margin-top: 14px; border-radius: 20px; border: 1px solid rgba(103, 232, 249, 0.18); background: radial-gradient(560px 260px at 12% 0%, rgba(34, 211, 238, 0.12), transparent 62%), radial-gradient(520px 260px at 92% 100%, rgba(139, 92, 246, 0.16), transparent 62%), #081021; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+.diagram-scroll { overflow-x: auto; padding: 16px 12px 6px; scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, 0.35) transparent; }
+.diagram-shell .mermaid { display: flex; justify-content: center; min-width: 600px; color: #e2ecff; }
+.diagram-shell .mermaid svg { max-width: 100%; height: auto; }
+.diagram-caption { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 4px 14px 13px; text-align: center; font-size: 0.72rem; line-height: 1.45; color: #93a7cb; }
+.diagram-caption svg { flex: 0 0 auto; width: 13px; height: 13px; color: #67e8f9; }
+.diagram-hint { display: none; align-items: center; justify-content: center; gap: 7px; padding: 10px 14px 0; font-family: var(--font-mono); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: #93a7cb; }
+.diagram-hint svg { flex: 0 0 auto; width: 13px; height: 13px; color: #67e8f9; }
+.diagram-loading { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 26px 12px; color: #93a7cb; font-size: 0.78rem; }
+
+/* ---------- Availability + RTO/RPO ---------- */
+.avail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.avail-card { padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface-2); }
+.avail-card h3 { margin: 8px 0 5px; font-size: 0.94rem; }
+.avail-card p { margin: 0 0 8px; font-size: 0.83rem; line-height: 1.5; color: var(--body); }
+.avail-card .example { display: block; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 0.76rem; line-height: 1.45; color: var(--muted); }
+.avail-card .example strong { color: var(--text); }
+.rto-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 13px; }
+.rto-card { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border); background: linear-gradient(135deg, var(--surface-2), var(--surface)); }
+.rto-letter { flex: 0 0 auto; width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; letter-spacing: -0.03em; background: var(--cyan-bg); color: var(--cyan); border: 1px solid var(--border); }
+.rto-card.rpo .rto-letter { background: var(--violet-bg); color: var(--violet); }
+.rto-copy h3 { margin: 0 0 2px; font-size: 0.9rem; line-height: 1.3; }
+.rto-copy p { margin: 0 0 4px; font-size: 0.82rem; line-height: 1.45; color: var(--body); }
+.rto-copy small { display: block; font-family: var(--font-mono); font-size: 0.64rem; color: var(--muted); line-height: 1.45; }
+
+/* ---------- Storage + compute ---------- */
+.storage-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin-top: 14px; }
+.storage-card { padding: 17px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface-2); }
+.storage-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.storage-head h3 { margin: 0; font-size: 0.96rem; }
+.storage-head small { display: block; margin-top: 2px; font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+.storage-card > p { margin: 0; font-size: 0.85rem; line-height: 1.55; color: var(--body); }
+.compute-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.compute-card { padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface-2); display: flex; flex-direction: column; }
+.compute-card h3 { margin: 8px 0 6px; font-size: 0.94rem; }
+.compute-card > p { margin: 0 0 10px; font-size: 0.83rem; line-height: 1.5; color: var(--body); }
+.compute-specs { display: grid; gap: 5px; margin: 0 0 10px; padding: 0; list-style: none; }
+.compute-specs li { display: flex; align-items: flex-start; gap: 6px; font-size: 0.78rem; line-height: 1.45; color: var(--muted); }
+.compute-specs li svg { flex: 0 0 auto; width: 13px; height: 13px; margin-top: 3px; color: var(--cyan); }
+
+/* ---------- Traps ---------- */
+.trap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin-top: 14px; }
+.trap-card { display: flex; align-items: flex-start; gap: 11px; padding: 13px 14px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface-2); transition: transform 0.2s ease, border-color 0.2s ease; }
+.trap-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+.trap-index { flex: 0 0 auto; width: 27px; height: 27px; border-radius: 9px; display: grid; place-items: center; font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; color: var(--rose); background: var(--rose-bg); border: 1px solid var(--border); margin-top: 1px; }
+.trap-wrong { margin: 0 0 4px; font-size: 0.84rem; font-weight: 600; line-height: 1.45; color: var(--rose); text-decoration: line-through; text-decoration-color: rgba(251, 113, 133, 0.5); text-decoration-thickness: 1px; }
+.trap-right { margin: 0; font-size: 0.82rem; line-height: 1.5; color: var(--body); }
+.trap-right strong { color: var(--text); }
+
+/* ---------- Summary ---------- */
+.summary-wrap { margin-top: 14px; padding: 1px; border-radius: 21px; background: linear-gradient(135deg, rgba(34, 211, 238, 0.62), rgba(167, 139, 250, 0.62), rgba(251, 191, 36, 0.5)); }
+.summary-inner { padding: 19px 21px; border-radius: 20px; background: var(--surface-solid); }
+.summary-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 11px; }
+.summary-top h3 { margin: 0; font-size: 0.98rem; }
+.summary-list { list-style: none; counter-reset: sum; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.summary-list li { counter-increment: sum; position: relative; min-width: 0; padding-left: 34px; font-size: 0.89rem; line-height: 1.55; color: var(--body); overflow-wrap: anywhere; }
+.summary-list li::before { content: counter(sum, decimal-leading-zero); position: absolute; left: 0; top: 2px; font-family: var(--font-mono); font-size: 0.65rem; font-weight: 600; color: var(--cyan); }
+
+/* ---------- Quiz ---------- */
+.quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.quiz-meta { display: flex; flex-wrap: wrap; gap: 7px; }
+.quiz-list { display: flex; flex-direction: column; gap: 13px; }
+.quiz-item { padding: 17px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface-2); scroll-margin-top: 100px; transition: border-color 0.25s ease, box-shadow 0.25s ease; }
+.quiz-item.needs-answer { border-color: var(--amber); box-shadow: 0 0 0 4px var(--amber-bg); }
+.quiz-q { display: flex; align-items: flex-start; gap: 11px; margin-bottom: 12px; }
+.quiz-num { flex: 0 0 auto; width: 29px; height: 29px; border-radius: 10px; display: grid; place-items: center; font-family: var(--font-mono); font-size: 0.64rem; font-weight: 700; color: var(--violet); background: var(--violet-bg); border: 1px solid var(--border); margin-top: 1px; }
+.quiz-q p { margin: 0; font-size: 0.93rem; font-weight: 600; line-height: 1.5; color: var(--text); }
+.quiz-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-left: 40px; }
+.quiz-option { position: relative; display: flex; align-items: flex-start; gap: 8px; padding: 9px 11px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; font-size: 0.83rem; line-height: 1.45; color: var(--body); transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease; }
+.quiz-option:hover { border-color: var(--cyan); transform: translateY(-1px); }
+.quiz-option:has(input:focus-visible) { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.quiz-option input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.quiz-radio { flex: 0 0 auto; width: 17px; height: 17px; margin-top: 2px; border-radius: 50%; border: 2px solid var(--border-strong); display: grid; place-items: center; transition: border-color 0.18s ease; }
+.quiz-radio::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); transform: scale(0); transition: transform 0.15s ease; }
+.opt-letter { flex: 0 0 auto; margin-top: 1px; font-family: var(--font-mono); font-size: 0.62rem; font-weight: 600; color: var(--faint); }
+.quiz-option.selected { border-color: var(--cyan); background: var(--cyan-bg); color: var(--text); }
+.quiz-option.selected .quiz-radio { border-color: var(--cyan); }
+.quiz-option.selected .quiz-radio::after { transform: scale(1); }
+.quiz-locked .quiz-option { cursor: default; }
+.quiz-locked .quiz-option:hover { transform: none; border-color: var(--border); }
+.quiz-locked .quiz-option.selected:hover { border-color: var(--cyan); }
+.quiz-option.is-correct, .quiz-locked .quiz-option.is-correct:hover { border-color: var(--green); background: var(--green-bg); color: var(--text); }
+.quiz-option.is-correct .quiz-radio { border-color: var(--green); }
+.quiz-option.is-correct .quiz-radio::after { background: var(--green); transform: scale(1); }
+.quiz-option.is-wrong, .quiz-locked .quiz-option.is-wrong:hover { border-color: var(--rose); background: var(--rose-bg); color: var(--text); }
+.quiz-option.is-wrong .quiz-radio { border-color: var(--rose); }
+.quiz-option.is-wrong .quiz-radio::after { background: var(--rose); transform: scale(1); }
+.quiz-explain { display: none; margin: 11px 0 0 40px; padding: 10px 12px; border-radius: 12px; border-left: 3px solid var(--cyan); background: var(--surface); font-size: 0.82rem; line-height: 1.55; color: var(--body); }
+.quiz-explain strong { color: var(--cyan); }
+.quiz-item.checked .quiz-explain { display: block; }
+.quiz-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.quiz-hint { font-size: 0.78rem; color: var(--muted); }
+.quiz-result { display: none; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 16px; padding: 18px 20px; border-radius: var(--radius-md); border: 1px solid var(--border); background: linear-gradient(135deg, var(--surface-2), var(--surface)); }
+.quiz-result.show { display: flex; }
+.score-ring { --pct: 0; --ring: var(--cyan); position: relative; flex: 0 0 auto; width: 86px; height: 86px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--ring) calc(var(--pct) * 1%), var(--border) 0); transition: background 0.4s ease; }
+.score-ring::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--surface-solid); }
+.score-value { position: relative; z-index: 1; display: flex; align-items: baseline; gap: 1px; }
+.score-value span { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: var(--text); line-height: 1; }
+.score-value small { font-family: var(--font-mono); font-size: 0.64rem; color: var(--faint); }
+.score-ring.good { --ring: var(--green); }
+.score-ring.mid { --ring: var(--amber); }
+.score-ring.low { --ring: var(--rose); }
+.score-copy { flex: 1; min-width: 220px; }
+.score-copy h3 { margin: 0 0 4px; font-size: 1.02rem; }
+.score-copy p { margin: 0; font-size: 0.86rem; line-height: 1.55; color: var(--body); }
+
+/* ---------- Completion + roadmap ---------- */
+.completion-card { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-top: 22px; padding: 22px 24px; border-radius: var(--radius-lg); border: 1px solid var(--border); background: linear-gradient(135deg, var(--cyan-bg), var(--violet-bg)); box-shadow: var(--shadow-soft); }
+.completion-copy { flex: 1; min-width: 240px; }
+.completion-card h3 { margin-bottom: 4px; font-size: 1.06rem; }
+.completion-card p { margin: 0; font-size: 0.86rem; line-height: 1.55; color: var(--body); }
+.completion-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+
+.roadmap { margin: 38px 0 10px; }
+.roadmap-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.roadmap-head h2 { margin-top: 5px; }
+.roadmap-head p { max-width: 62ch; margin: 6px 0 0; font-size: 0.88rem; line-height: 1.55; color: var(--muted); }
+.roadmap-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+.roadmap-card { position: relative; display: flex; align-items: flex-start; gap: 11px; padding: 15px 15px 14px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface-2); overflow: hidden; transition: transform 0.2s ease, border-color 0.2s ease; }
+.roadmap-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+.roadmap-num { flex: 0 0 auto; font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.04em; color: var(--faint); opacity: 0.72; }
+.roadmap-copy { min-width: 0; padding-right: 16px; }
+.roadmap-copy h3 { margin: 0 0 3px; font-size: 0.87rem; line-height: 1.3; }
+.roadmap-copy p { margin: 0; font-size: 0.77rem; line-height: 1.45; color: var(--muted); }
+.roadmap-lock { position: absolute; top: 12px; right: 12px; color: var(--faint); }
+.roadmap-lock svg { width: 14px; height: 14px; }
+.roadmap-card.locked { border-style: dashed; }
+
+/* ---------- Footer, toast, back-to-top ---------- */
+.site-footer { margin-top: 34px; padding: 24px 0 40px; border-top: 1px solid var(--border); }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); }
+.footer-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--body); }
+.footer-brand svg { width: 15px; height: 15px; color: var(--cyan); }
+.footer-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.footer-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--faint); }
+
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 150; max-width: min(92vw, 430px); padding: 11px 16px; border-radius: 13px; border: 1px solid var(--border-strong); background: var(--surface-solid); color: var(--text); font-size: 0.82rem; font-weight: 500; line-height: 1.45; text-align: center; box-shadow: var(--shadow-strong); opacity: 0; transform: translate(-50%, 14px); pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.to-top { position: fixed; right: 20px; bottom: 22px; z-index: 80; width: 42px; height: 42px; border-radius: 14px; border: 1px solid var(--border-strong); background: var(--surface-solid); color: var(--text); display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow-soft); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease; }
+.to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+.to-top:hover { border-color: var(--cyan); color: var(--cyan); }
+.to-top svg { width: 18px; height: 18px; }
+
+/* ---------- Reveal animations ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.hero-copy > * { animation: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-copy > :nth-child(1) { animation-delay: 0.05s; }
+.hero-copy > :nth-child(2) { animation-delay: 0.12s; }
+.hero-copy > :nth-child(3) { animation-delay: 0.18s; }
+.hero-copy > :nth-child(4) { animation-delay: 0.24s; }
+.hero-copy > :nth-child(5) { animation-delay: 0.3s; }
+.hero-visual { animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
+.js .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.js .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+/* ---------- 50-minute route strip ---------- */
+.route-card { margin-bottom: 22px; padding: 17px 19px 18px; border-radius: var(--radius-lg); border: 1px solid var(--border); background: linear-gradient(135deg, var(--cyan-bg), var(--violet-bg)); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--shadow-soft); scroll-margin-top: 94px; }
+.route-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; margin-bottom: 11px; }
+.route-note { font-size: 0.76rem; line-height: 1.45; color: var(--muted); }
+.route-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.route-steps li { display: flex; flex-direction: column; gap: 5px; padding: 10px 11px; border-radius: 13px; background: var(--surface); border: 1px solid var(--border); }
+.route-time { font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.05em; color: var(--cyan); white-space: nowrap; }
+.route-label { font-size: 0.78rem; line-height: 1.4; color: var(--body); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1060px) {
+  .hour-layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .toc-card { display: none; }
+  .checklist-card { order: -1; }
+  .checklist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
+}
+@media (max-width: 980px) {
+  .hour-hero { grid-template-columns: 1fr; gap: 26px; }
+  .hero-visual { display: none; }
+  .pillar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .model-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .roadmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .route-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .route-steps li:last-child { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 10px; }
+}
+@media (max-width: 820px) {
+  .geo-wrap { grid-template-columns: 1fr; }
+  .model-grid { grid-template-columns: 1fr; }
+  .avail-grid { grid-template-columns: 1fr; }
+  .compute-grid { grid-template-columns: 1fr; }
+  .scale-board { grid-template-columns: 1fr; }
+  .resp-board { grid-template-columns: 1fr; }
+  .resp-bridge { flex-direction: row; padding: 2px 0; }
+  .resp-bridge svg { transform: rotate(90deg); }
+  .trap-grid { grid-template-columns: 1fr; }
+  .quiz-options { grid-template-columns: 1fr; }
+  .diagram-hint { display: flex; }
+}
+@media (max-width: 680px) {
+  .shell { width: min(var(--maxw), calc(100% - 28px)); }
+  .header-inner { height: 64px; }
+  .brand-copy small { display: none; }
+  .header-pill { display: none; }
+  .brand-mark { width: 38px; height: 38px; border-radius: 12px; }
+  .sprint-map { padding: 15px 16px 14px; border-radius: 18px; }
+  .hour-hero { padding: 26px 20px; border-radius: 24px; margin-top: 18px; }
+  .hero-copy h1 { font-size: clamp(2.35rem, 12vw, 3.2rem); }
+  .hero-ctas .btn { flex: 1 1 100%; }
+  .lesson-section { padding: 20px 16px; border-radius: 20px; margin-bottom: 16px; }
+  .route-card { padding: 15px 14px; border-radius: 20px; margin-bottom: 16px; }
+  .route-steps li { padding: 9px 10px; }
+  .section-head { gap: 10px; flex-wrap: wrap; }
+  .section-index { width: 35px; height: 35px; border-radius: 11px; }
+  .time-badge { margin-left: 45px; margin-top: -8px; }
+  .grid.two, .grid.three, .grid.four { grid-template-columns: 1fr; }
+  .pillar-grid { grid-template-columns: 1fr; }
+  .rto-grid { grid-template-columns: 1fr; }
+  .storage-grid { grid-template-columns: 1fr; }
+  .roadmap-grid { grid-template-columns: 1fr; }
+  .checklist-card { padding: 13px 12px; }
+  .checklist { grid-template-columns: 1fr; }
+  .shift-lane { align-items: flex-start; }
+  .lane-tag { min-width: 0; }
+  .geo-azs { grid-template-columns: 1fr; }
+  .geo-az { display: flex; align-items: center; gap: 9px; text-align: left; padding: 10px 12px; }
+  .geo-az svg { margin: 0; flex: 0 0 auto; }
+  .geo-az div { min-width: 0; }
+  .quiz-item { padding: 14px; }
+  .quiz-options { margin-left: 0; }
+  .quiz-explain { margin-left: 0; }
+  .quiz-q p { font-size: 0.9rem; }
+  .summary-inner { padding: 16px; }
+  .completion-card { padding: 18px 16px; }
+  .completion-actions { width: 100%; }
+  .completion-actions .btn { flex: 1 1 auto; }
+  .to-top { right: 14px; bottom: 16px; width: 38px; height: 38px; }
+  .toast { bottom: 68px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+@media print {
+  body::before, .ambient, .site-header, .sprint-map, .sidebar, .to-top, .toast, .scroll-progress, .roadmap, .site-footer, .hero-visual, .hero-ctas, .completion-actions, .quiz-actions { display: none !important; }
+  .hour-hero { background: #0b1226 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; margin: 0 0 16px; padding: 22px; }
+  .hour-layout { display: block; margin-top: 0; }
+  .hour-panel[hidden] { display: none !important; }
+  .lesson-section { break-inside: avoid; box-shadow: none; border-color: #cbd5e1; background: #fff; }
+  .js .reveal { opacity: 1 !important; transform: none !important; }
+  .quiz-explain { display: block; }
+}
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#lesson-1">Skip to Hour 1 notes</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- ============================== HEADER ============================== -->
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="10-Hour Cloud Sprint home">
+        <span class="brand-mark" aria-hidden="true"><i data-lucide="cloud"></i></span>
+        <span class="brand-copy">
+          <strong>10-Hour Cloud Sprint</strong>
+          <small>India Skills 2027 · District MCQ</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <span class="header-pill"><i aria-hidden="true"></i> Hour 1 live</span>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch colour theme" title="Switch light / dark theme">
+          <span class="theme-icon sun" aria-hidden="true"><i data-lucide="sun"></i></span>
+          <span class="theme-icon moon" aria-hidden="true"><i data-lucide="moon"></i></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="shell">
+    <!-- ============================== SPRINT MAP ============================== -->
+    <section class="sprint-map" aria-label="10-hour sprint progress">
+      <div class="sprint-map-head">
+        <p class="eyebrow">Your 10-hour sprint map</p>
+        <span class="sprint-count"><b id="unlockCount">1 of 10 unlocked</b> · click an unlocked hour to switch</span>
+      </div>
+      <div class="stepper-scroll">
+        <div class="stepper" id="stepper" role="navigation" aria-label="Study hours"></div>
+      </div>
+    </section>
+
+    <!-- ============================== HOUR 1 ============================== -->
+    <article class="hour-panel" id="hour-1" data-hour="1">
+      <header class="hour-hero">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Hour 01 of 10</span>
+            <span class="sep" aria-hidden="true">/</span>
+            <span>50-minute block</span>
+          </div>
+          <h1>Cloud <span class="gradient-text">Foundations</span></h1>
+          <p class="hero-sub">The mental model that makes every district-level MCQ easier. No prior cloud knowledge needed — just learn who does what, why it matters, and which answer sounds like AWS.</p>
+          <div class="hero-stats" aria-label="Hour 1 at a glance">
+            <span class="hero-stat"><i data-lucide="timer" aria-hidden="true"></i> 50 min</span>
+            <span class="hero-stat"><i data-lucide="layers" aria-hidden="true"></i> 10 core ideas</span>
+            <span class="hero-stat"><i data-lucide="workflow" aria-hidden="true"></i> 3 visual flows</span>
+            <span class="hero-stat"><i data-lucide="circle-help" aria-hidden="true"></i> 10-question quiz</span>
+          </div>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#what-is-cloud"><i data-lucide="play" aria-hidden="true"></i> Start the lesson</a>
+            <a class="btn btn-ghost" href="#quiz"><i data-lucide="sparkles" aria-hidden="true"></i> Jump to self-test</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <span class="hero-orbit one"></span>
+          <span class="hero-orbit two"></span>
+          <div class="blueprint-card">
+            <div class="blueprint-top"><span>Hour 01 · Blueprint</span><strong>CLOUD-101</strong></div>
+            <div class="cloud-chip">
+              <span class="bubble"><i data-lucide="cloud"></i></span>
+              <span><strong>Cloud Computing</strong><small>Rent IT · pay for usage</small></span>
+            </div>
+            <ul class="blueprint-list">
+              <li><span class="num">01</span> Shared responsibility <span class="ok"><i data-lucide="check"></i></span></li>
+              <li><span class="num">02</span> Scaling &amp; elasticity <span class="ok"><i data-lucide="check"></i></span></li>
+              <li><span class="num">03</span> HA vs fault tolerance <span class="ok"><i data-lucide="check"></i></span></li>
+              <li><span class="num">04</span> Storage, compute &amp; traps <span class="ok"><i data-lucide="check"></i></span></li>
+            </ul>
+          </div>
+          <span class="float-chip chip-a"><i data-lucide="arrow-left-right"></i> CapEx → OpEx</span>
+          <span class="float-chip chip-b"><i data-lucide="triangle-alert"></i> Multi-AZ ≠ Multi-Region</span>
+        </div>
+      </header>
+
+      <div class="hour-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="Hour 1 navigation and checklist">
+          <div class="side-card toc-card">
+            <p class="side-title"><i data-lucide="list" aria-hidden="true"></i> On this page</p>
+            <nav class="toc" id="toc" aria-label="Hour 1 sections"></nav>
+          </div>
+          <div class="side-card checklist-card">
+            <p class="side-title"><i data-lucide="circle-check-big" aria-hidden="true"></i> Hour 1 checklist</p>
+            <div class="checklist">
+              <label class="check-item"><input type="checkbox" data-check="c1"><span>I can explain shared responsibility</span></label>
+              <label class="check-item"><input type="checkbox" data-check="c2"><span>I can compare IaaS, PaaS and SaaS</span></label>
+              <label class="check-item"><input type="checkbox" data-check="c3"><span>I know region vs AZ vs edge</span></label>
+              <label class="check-item"><input type="checkbox" data-check="c4"><span>I can explain vertical vs horizontal scaling</span></label>
+              <label class="check-item"><input type="checkbox" data-check="c5"><span>I know HA vs fault tolerance vs DR + RTO/RPO</span></label>
+              <label class="check-item"><input type="checkbox" data-check="c6"><span>I can compare object vs block storage and VMs / containers / serverless</span></label>
+              <label class="check-item"><input type="checkbox" data-check="quiz"><span>I scored 8/10 or higher on the self-test</span></label>
+            </div>
+            <div class="side-progress"><span>Checklist done</span><strong id="checkCount">0 / 7</strong></div>
+          </div>
+        </aside>
+
+        <!-- Lesson -->
+        <div class="lesson" id="lesson-1">
+
+          <!-- 50-minute study route -->
+          <div class="route-card reveal" aria-label="Suggested 50-minute study route">
+            <div class="route-head">
+              <p class="eyebrow">Your 50-minute route</p>
+              <span class="route-note">Timebox each block — finish Hour 1, don’t perfect it.</span>
+            </div>
+            <ol class="route-steps">
+              <li><span class="route-time">0–10 min</span><span class="route-label">Cloud basics · CapEx → OpEx · shared responsibility</span></li>
+              <li><span class="route-time">10–22 min</span><span class="route-label">IaaS / PaaS / SaaS · global infrastructure · six pillars</span></li>
+              <li><span class="route-time">22–40 min</span><span class="route-label">Scaling · HA / FT / DR · storage · compute &amp; operations</span></li>
+              <li><span class="route-time">40–45 min</span><span class="route-label">Ten traps · copy the notebook summary</span></li>
+              <li><span class="route-time">45–50 min</span><span class="route-label">Self-test — 10 questions, target 8/10</span></li>
+            </ol>
+          </div>
+
+          <!-- 01 · What is cloud -->
+          <section class="lesson-section reveal" aria-labelledby="what-is-cloud">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">01</span>
+              <div class="section-head-text">
+                <p class="section-kicker">The big picture</p>
+                <h2 id="what-is-cloud">What is cloud computing?</h2>
+              </div>
+              <span class="time-badge">6 min</span>
+            </div>
+
+            <p class="lead">Cloud computing is <strong>renting IT resources over the internet and paying for what you use</strong> — instead of buying, housing and maintaining your own servers.</p>
+
+            <div class="grid three mt-14">
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile"><i data-lucide="mouse-pointer-click" aria-hidden="true"></i></span><h3>On demand</h3></div>
+                <p>Get compute, storage or databases when you need them — without waiting weeks to buy hardware.</p>
+              </div>
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile violet"><i data-lucide="move-horizontal" aria-hidden="true"></i></span><h3>Elastic</h3></div>
+                <p>Resources grow when traffic spikes and shrink when demand drops, so you avoid idle overprovisioning.</p>
+              </div>
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile green"><i data-lucide="receipt-indian-rupee" aria-hidden="true"></i></span><h3>Pay-as-you-go</h3></div>
+                <p>You are billed for what you consume. Costs become an operating expense instead of a huge upfront purchase.</p>
+              </div>
+            </div>
+
+            <h3 class="mt-22">CapEx → OpEx: how the money moves</h3>
+            <div class="shift-flow" role="img" aria-label="Traditional CapEx flow: buy hardware, build and maintain a data center, large upfront cost. Cloud OpEx flow: rent cloud resources, pay for what you use, flexible operating cost.">
+              <div class="shift-lane old">
+                <span class="lane-tag">Traditional · CapEx</span>
+                <div class="flow-nodes"><span class="flow-node">Buy hardware</span><b>→</b><span class="flow-node">Build &amp; maintain data center</span><b>→</b><span class="flow-node">Large upfront cost</span></div>
+              </div>
+              <div class="shift-arrow" aria-hidden="true"><i data-lucide="arrow-down"></i></div>
+              <div class="shift-lane new">
+                <span class="lane-tag">Cloud · OpEx</span>
+                <div class="flow-nodes"><span class="flow-node">Rent cloud resources</span><b>→</b><span class="flow-node">Pay for what you use</span><b>→</b><span class="flow-node">Flexible operating cost</span></div>
+              </div>
+            </div>
+
+            <div class="callout exam" role="note">
+              <i data-lucide="badge-check" aria-hidden="true"></i>
+              <div><strong>Exam wording:</strong> Cloud shifts from upfront hardware purchases to pay-as-you-go consumption, aligning costs with usage and scaling decisions.</div>
+            </div>
+            <div class="callout trap" role="note">
+              <i data-lucide="octagon-x" aria-hidden="true"></i>
+              <div><strong>Trap:</strong> “Cloud eliminates expenses.” Wrong — it changes <em>how</em> you pay. Usage, storage and data leaving the cloud still cost money.</div>
+            </div>
+          </section>
+
+          <!-- 02 · Shared responsibility -->
+          <section class="lesson-section reveal" aria-labelledby="responsibility">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">02</span>
+              <div class="section-head-text">
+                <p class="section-kicker">Who secures what</p>
+                <h2 id="responsibility">The shared responsibility model</h2>
+              </div>
+              <span class="time-badge">4 min</span>
+            </div>
+
+            <p class="lead">Think of renting an apartment: the building owner maintains the structure, plumbing and elevator. You lock your door, manage your belongings and decide who gets a key.</p>
+            <p class="mt-8">In the cloud, responsibility is split between the provider and the customer.</p>
+
+            <div class="resp-board">
+              <div class="resp-card provider">
+                <div class="resp-head">
+                  <span class="icon-tile"><i data-lucide="server-cog" aria-hidden="true"></i></span>
+                  <div><h3>Provider</h3><small>Security OF the cloud</small></div>
+                </div>
+                <ul>
+                  <li><i data-lucide="check" aria-hidden="true"></i> Physical data centers and buildings</li>
+                  <li><i data-lucide="check" aria-hidden="true"></i> Hardware, networking and power</li>
+                  <li><i data-lucide="check" aria-hidden="true"></i> Virtualization layer and managed-service infrastructure</li>
+                </ul>
+              </div>
+              <div class="resp-bridge" aria-hidden="true">
+                <i data-lucide="shield-check"></i>
+                <span>Shared<br>responsibility</span>
+              </div>
+              <div class="resp-card customer">
+                <div class="resp-head">
+                  <span class="icon-tile violet"><i data-lucide="user-round-check" aria-hidden="true"></i></span>
+                  <div><h3>Customer</h3><small>Security IN the cloud</small></div>
+                </div>
+                <ul>
+                  <li><i data-lucide="check" aria-hidden="true"></i> Data and how it is classified</li>
+                  <li><i data-lucide="check" aria-hidden="true"></i> Identities, permissions and access decisions</li>
+                  <li><i data-lucide="check" aria-hidden="true"></i> Application code, configurations and usage</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="callout exam" role="note">
+              <i data-lucide="badge-check" aria-hidden="true"></i>
+              <div><strong>Exam rule:</strong> For a typical public-cloud workload, the provider secures the underlying infrastructure; the customer secures data, identities, permissions, applications and configurations.</div>
+            </div>
+            <div class="callout trap" role="note">
+              <i data-lucide="octagon-x" aria-hidden="true"></i>
+              <div><strong>Traps:</strong> “The provider secures everything — including customer permissions and data” or “the customer secures everything.” Both are wrong.</div>
+            </div>
+            <div class="callout note" role="note">
+              <i data-lucide="layers" aria-hidden="true"></i>
+              <div><strong>Managed services shift the line, not the ownership.</strong> The provider takes on more operational work such as patching, scaling and backups — but the customer still owns data, access and business logic.</div>
+            </div>
+          </section>
+
+          <!-- 03 · Service models -->
+          <section class="lesson-section reveal" aria-labelledby="service-models">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">03</span>
+              <div class="section-head-text">
+                <p class="section-kicker">How much do you manage?</p>
+                <h2 id="service-models">IaaS, PaaS and SaaS</h2>
+              </div>
+              <span class="time-badge">4 min</span>
+            </div>
+
+            <p class="lead">The three service models differ in <strong>how much you manage</strong> and <strong>how much the provider manages</strong>.</p>
+
+            <div class="model-grid">
+              <div class="model-card iaas">
+                <div class="model-top"><h3>IaaS</h3><span class="pill cyan">Most control</span></div>
+                <p>Rent raw infrastructure: virtual machines, storage and networking. You manage the OS, runtime, apps and data.</p>
+                <div class="model-lists">
+                  <div class="model-list"><small>You manage</small><p>OS, runtime, middleware, applications, data</p></div>
+                  <div class="model-list"><small>Provider manages</small><p>Physical hardware, data center, virtualization</p></div>
+                </div>
+                <div class="ownership">
+                  <div class="ownership-label"><span>You</span><span>Provider</span></div>
+                  <div class="ownership-bar" aria-hidden="true"><span class="you" style="width:72%"></span><span class="provider" style="width:28%"></span></div>
+                </div>
+                <div class="chip-row"><span class="chip">Amazon EC2</span><span class="chip">EBS</span></div>
+              </div>
+
+              <div class="model-card paas">
+                <div class="model-top"><h3>PaaS</h3><span class="pill violet">Deploy code</span></div>
+                <p>A platform to deploy code without managing servers or the operating system. You focus on the app and its data.</p>
+                <div class="model-lists">
+                  <div class="model-list"><small>You manage</small><p>Application code, data, some configuration</p></div>
+                  <div class="model-list"><small>Provider manages</small><p>OS, runtime, patching, scaling platform, hardware</p></div>
+                </div>
+                <div class="ownership">
+                  <div class="ownership-label"><span>You</span><span>Provider</span></div>
+                  <div class="ownership-bar" aria-hidden="true"><span class="you" style="width:42%"></span><span class="provider" style="width:58%"></span></div>
+                </div>
+                <div class="chip-row"><span class="chip">Elastic Beanstalk</span><span class="chip">Heroku</span></div>
+              </div>
+
+              <div class="model-card saas">
+                <div class="model-top"><h3>SaaS</h3><span class="pill green">Least overhead</span></div>
+                <p>A finished application delivered over the internet. You configure users and access, and you own your data.</p>
+                <div class="model-lists">
+                  <div class="model-list"><small>You manage</small><p>Users, data, access settings</p></div>
+                  <div class="model-list"><small>Provider manages</small><p>Everything else — app, runtime, OS, servers</p></div>
+                </div>
+                <div class="ownership">
+                  <div class="ownership-label"><span>You</span><span>Provider</span></div>
+                  <div class="ownership-bar" aria-hidden="true"><span class="you" style="width:14%"></span><span class="provider" style="width:86%"></span></div>
+                </div>
+                <div class="chip-row"><span class="chip">Gmail</span><span class="chip">Microsoft 365</span><span class="chip">Salesforce</span></div>
+              </div>
+            </div>
+            <p class="small-note mt-8">Ownership bars are an illustrative “who manages more?” view — not fixed percentages.</p>
+
+            <div class="callout exam" role="note">
+              <i data-lucide="badge-check" aria-hidden="true"></i>
+              <div><strong>Exam cues:</strong> “Maximum control” → <strong>IaaS</strong> · “Deploy code without managing servers or OS” → <strong>PaaS</strong> · “Least operational overhead / finished app” → <strong>SaaS or a fully managed service</strong>.</div>
+            </div>
+            <div class="callout note" role="note">
+              <i data-lucide="zap" aria-hidden="true"></i>
+              <div><strong>Serverless functions (AWS Lambda):</strong> no server management, automatic scaling, pay per execution — ideal for <strong>intermittent or unpredictable workloads</strong>. Cold starts are possible. <strong>Managed services</strong> remove undifferentiated heavy lifting like patching, scaling and backups.</div>
+            </div>
+          </section>
+
+          <!-- 04 · Global infrastructure + pillars -->
+          <section class="lesson-section reveal" aria-labelledby="global-infrastructure">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">04</span>
+              <div class="section-head-text">
+                <p class="section-kicker">Where it lives</p>
+                <h2 id="global-infrastructure" data-toc="Regions, AZs, edge &amp; pillars">Regions, AZs, edge &amp; the pillars</h2>
+              </div>
+              <span class="time-badge">8 min</span>
+            </div>
+
+            <p class="lead">AWS spreads its infrastructure across the world so applications can be close to users, survive failures and meet data-residency rules.</p>
+
+            <div class="geo-wrap">
+              <div class="geo-region" role="img" aria-label="A region contains three isolated Availability Zones. Spreading workloads across them gives fault isolation and high availability.">
+                <div class="geo-title"><i data-lucide="globe-2" aria-hidden="true"></i> Region · e.g. us-east-1</div>
+                <div class="geo-azs">
+                  <div class="geo-az"><i data-lucide="server" aria-hidden="true"></i><div><strong>Availability Zone A</strong><span>Isolated data center</span></div></div>
+                  <div class="geo-az"><i data-lucide="server" aria-hidden="true"></i><div><strong>Availability Zone B</strong><span>Isolated data center</span></div></div>
+                  <div class="geo-az"><i data-lucide="server" aria-hidden="true"></i><div><strong>Availability Zone C</strong><span>Isolated data center</span></div></div>
+                </div>
+                <div class="geo-note"><i data-lucide="shield-check" aria-hidden="true"></i> <span><strong>Multi-AZ</strong> protects against one AZ failing — high availability inside a region.</span></div>
+              </div>
+              <div class="geo-edge">
+                <span class="icon-tile amber" aria-hidden="true"><i data-lucide="zap"></i></span>
+                <h3>Edge locations</h3>
+                <p>Points of presence near users. Services such as <strong>CloudFront</strong> cache content there to cut latency and offload the origin.</p>
+                <div class="chip-row"><span class="chip">CDN</span><span class="chip">Low latency</span><span class="chip">Cache</span></div>
+              </div>
+            </div>
+
+            <div class="callout exam" role="note">
+              <i data-lucide="badge-check" aria-hidden="true"></i>
+              <div><strong>Exam rule:</strong> <strong>Region</strong> = geographic area · <strong>AZ</strong> = isolated data center(s) inside a region · <strong>Edge</strong> = near-user content delivery. <strong>Multi-AZ</strong> = availability inside a region · <strong>Multi-region</strong> = disaster recovery, global latency or data residency.</div>
+            </div>
+            <div class="callout trap" role="note">
+              <i data-lucide="octagon-x" aria-hidden="true"></i>
+              <div><strong>Trap:</strong> “Multi-AZ means the database is copied across continents.” Wrong — that is multi-region.</div>
+            </div>
+
+            <h3 class="mt-22">The six Well-Architected pillars</h3>
+            <p class="mt-8">Think of these as six lenses. Most district questions ask which pillar a fix improves — or which fix best balances them.</p>
+
+            <div class="pillar-grid">
+              <div class="pillar-card">
+                <div class="pillar-top"><span class="icon-tile"><i data-lucide="settings-2" aria-hidden="true"></i></span><h3>Operational Excellence</h3></div>
+                <p>Run, monitor and continuously improve systems.</p>
+                <span class="trigger-label">Exam triggers</span><span class="trigger-text">Automation · IaC · runbooks · alarms · staged rollout · observability</span>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-top"><span class="icon-tile rose"><i data-lucide="shield-check" aria-hidden="true"></i></span><h3>Security</h3></div>
+                <p>Protect data, identities and access.</p>
+                <span class="trigger-label">Exam triggers</span><span class="trigger-text">Least privilege · encryption · IAM · KMS · WAF · CloudTrail · private networks</span>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-top"><span class="icon-tile green"><i data-lucide="heart-pulse" aria-hidden="true"></i></span><h3>Reliability</h3></div>
+                <p>Survive failures and recover quickly.</p>
+                <span class="trigger-label">Exam triggers</span><span class="trigger-text">Multi-AZ · backups · health checks · retries · DR · fault tolerance</span>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-top"><span class="icon-tile violet"><i data-lucide="gauge" aria-hidden="true"></i></span><h3>Performance Efficiency</h3></div>
+                <p>Use resources efficiently to stay fast.</p>
+                <span class="trigger-label">Exam triggers</span><span class="trigger-text">Caching · CDN · read replicas · autoscaling · right instance and storage</span>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-top"><span class="icon-tile amber"><i data-lucide="wallet" aria-hidden="true"></i></span><h3>Cost Optimization</h3></div>
+                <p>Avoid unnecessary spend and waste.</p>
+                <span class="trigger-label">Exam triggers</span><span class="trigger-text">Right-sizing · lifecycle policies · tagging · egress awareness</span>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-top"><span class="icon-tile green"><i data-lucide="leaf" aria-hidden="true"></i></span><h3>Sustainability</h3></div>
+                <p>Reduce environmental impact and idle waste.</p>
+                <span class="trigger-label">Exam triggers</span><span class="trigger-text">Right-sizing · lifecycle / archival · avoid idle overprovisioning</span>
+              </div>
+            </div>
+
+            <div class="callout note" role="note">
+              <i data-lucide="briefcase-business" aria-hidden="true"></i>
+              <div><strong>Extra exam category — Work Organization &amp; Management:</strong> the sample paper also labels questions with this. It covers IaC, change management, audits, compliance and team/account boundaries. Treat it as a test category, not a seventh Well-Architected pillar.</div>
+            </div>
+          </section>
+
+          <!-- 05 · Scaling -->
+          <section class="lesson-section reveal" aria-labelledby="scaling">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">05</span>
+              <div class="section-head-text">
+                <p class="section-kicker">Grow and shrink on demand</p>
+                <h2 id="scaling" data-toc="Elasticity, scaling &amp; stateless">Elasticity, scaling &amp; stateless design</h2>
+              </div>
+              <span class="time-badge">6 min</span>
+            </div>
+
+            <div class="grid two">
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile"><i data-lucide="trending-up" aria-hidden="true"></i></span><h3>Scalability</h3></div>
+                <p>The ability of a system to handle <strong>growth</strong> by adding resources — more power or more machines.</p>
+              </div>
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile violet"><i data-lucide="move-horizontal" aria-hidden="true"></i></span><h3>Elasticity</h3></div>
+                <p><strong>Automatically adding and removing capacity</strong> to match current demand — including short spikes. It avoids overprovisioning while maintaining performance.</p>
+              </div>
+            </div>
+
+            <h3 class="mt-22">Vertical vs horizontal scaling</h3>
+            <div class="scale-board">
+              <div class="scale-panel">
+                <span class="pill cyan">Vertical scaling</span>
+                <h3>Make one node bigger</h3>
+                <div class="scale-demo" role="img" aria-label="Vertical scaling: one small server node is upgraded into one larger node.">
+                  <span class="server-node"><span class="bar"></span>2 vCPU</span>
+                  <span class="demo-arrow" aria-hidden="true"><i data-lucide="arrow-right"></i></span>
+                  <span class="server-node big"><span class="bar"></span>8 vCPU</span>
+                </div>
+                <p>Add more CPU, RAM or storage to a <strong>single node</strong>. Simple, but there is an upper limit to how big one machine can get.</p>
+              </div>
+              <div class="scale-panel">
+                <span class="pill violet">Horizontal scaling</span>
+                <h3>Add more nodes</h3>
+                <div class="scale-demo" role="img" aria-label="Horizontal scaling: one server node becomes three smaller nodes behind a load balancer.">
+                  <span class="server-node"><span class="bar"></span>Node 1</span>
+                  <span class="demo-arrow" aria-hidden="true"><i data-lucide="arrow-right"></i></span>
+                  <span class="node-group">
+                    <span class="server-node cluster"><span class="bar"></span>1</span>
+                    <span class="server-node cluster"><span class="bar"></span>2</span>
+                    <span class="server-node cluster"><span class="bar"></span>3</span>
+                  </span>
+                </div>
+                <p>Add <strong>more nodes behind a load balancer</strong>. Nearly unlimited growth when the application is designed for it.</p>
+              </div>
+            </div>
+
+            <div class="grid two mt-14">
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile green"><i data-lucide="circle-check" aria-hidden="true"></i></span><h3>Stateless services</h3></div>
+                <p>Store <strong>no user session data locally</strong>. Any instance can handle any request, so horizontal scaling and load balancing are easy.</p>
+              </div>
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile amber"><i data-lucide="database-backup" aria-hidden="true"></i></span><h3>Stateful services</h3></div>
+                <p>Keep session state on a specific instance. To scale them cleanly, <strong>externalize sessions</strong> to a shared store so requests do not depend on stickiness.</p>
+              </div>
+            </div>
+
+            <div class="callout exam" role="note">
+              <i data-lucide="badge-check" aria-hidden="true"></i>
+              <div><strong>Exam rule:</strong> Vertical = bigger node · Horizontal = more nodes · Elasticity = automatic up/down with demand · Stateless scales horizontally with the least friction.</div>
+            </div>
+            <div class="callout trap" role="note">
+              <i data-lucide="octagon-x" aria-hidden="true"></i>
+              <div><strong>Trap:</strong> “Stateless means the application stores no data at all.” Wrong — it means <strong>no local session state</strong>. Product data still lives in databases or object storage.</div>
+            </div>
+          </section>
+
+          <!-- 06 · Availability + decision flow -->
+          <section class="lesson-section reveal" aria-labelledby="availability">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">06</span>
+              <div class="section-head-text">
+                <p class="section-kicker">When things go wrong</p>
+                <h2 id="availability" data-toc="HA vs fault tolerance vs DR">HA vs fault tolerance vs DR</h2>
+              </div>
+              <span class="time-badge">7 min</span>
+            </div>
+
+            <p class="lead">These three terms sound similar but answer different questions. Use this decision flow whenever a question mentions downtime, failures or recovery.</p>
+
+            <div class="diagram-shell">
+              <div class="diagram-scroll">
+                <pre class="mermaid" id="decision-flow">
+flowchart TD
+  Q{"What is the main goal?"}
+  Q -->|"Keep downtime minimal"| HA["High Availability&lt;br/&gt;Redundancy + fast failover / recovery"]
+  Q -->|"Keep running through a failure"| FT["Fault Tolerance&lt;br/&gt;Redundant parts + graceful degradation"]
+  Q -->|"Recover after a major outage"| DR["Disaster Recovery&lt;br/&gt;Backups + replication + failover"]
+  Q -->|"Handle growth or demand"| S{"How is capacity added?"}
+  S -->|"Make one node bigger"| V["Vertical Scaling"]
+  S -->|"Add more nodes behind a load balancer"| H["Horizontal Scaling"]
+  classDef question fill:#1e1b4b,stroke:#a78bfa,stroke-width:1.5px,color:#f5f3ff
+  classDef ha fill:#052e2b,stroke:#34d399,color:#d1fae5
+  classDef ft fill:#083344,stroke:#22d3ee,color:#cffafe
+  classDef dr fill:#2e1065,stroke:#c084fc,color:#f3e8ff
+  classDef grow fill:#3b1d0a,stroke:#fbbf24,color:#fef3c7
+  classDef hscale fill:#0c2a4d,stroke:#60a5fa,color:#dbeafe
+  class Q,S question
+  class HA ha
+  class FT ft
+  class DR dr
+  class V grow
+  class H hscale
+                </pre>
+              </div>
+              <div class="diagram-hint"><i data-lucide="move-horizontal" aria-hidden="true"></i> Swipe the diagram sideways to see every branch</div>
+              <div class="diagram-caption"><i data-lucide="workflow" aria-hidden="true"></i> Start from the goal in the question stem, then eliminate options that contradict it.</div>
+            </div>
+
+            <div class="avail-grid">
+              <div class="avail-card">
+                <span class="icon-tile"><i data-lucide="heart-pulse" aria-hidden="true"></i></span>
+                <h3>High Availability</h3>
+                <p>Minimize downtime and recover quickly when a component fails, using redundancy and failover across AZs or instances.</p>
+                <span class="example"><strong>Think:</strong> “Keep the service reachable with as little interruption as possible.”</span>
+              </div>
+              <div class="avail-card">
+                <span class="icon-tile green"><i data-lucide="shield-check" aria-hidden="true"></i></span>
+                <h3>Fault Tolerance</h3>
+                <p>Keep the system operating even when a component fails, through redundant components and graceful degradation.</p>
+                <span class="example"><strong>Think:</strong> “Users should not notice the failure at all.”</span>
+              </div>
+              <div class="avail-card">
+                <span class="icon-tile violet"><i data-lucide="life-buoy" aria-hidden="true"></i></span>
+                <h3>Disaster Recovery</h3>
+                <p>Recover after a major outage using backups, replication and failover to another region or site.</p>
+                <span class="example"><strong>Think:</strong> “The primary site is gone — how do we bring the service back?”</span>
+              </div>
+            </div>
+
+            <h3 class="mt-22">RTO and RPO — memorise the direction</h3>
+            <div class="rto-grid">
+              <div class="rto-card">
+                <span class="rto-letter" aria-hidden="true">RTO</span>
+                <div class="rto-copy">
+                  <h3>Recovery Time Objective</h3>
+                  <p>Maximum acceptable <strong>downtime</strong>.</p>
+                  <small>“How long can we stay down?” · Time to recover</small>
+                </div>
+              </div>
+              <div class="rto-card rpo">
+                <span class="rto-letter" aria-hidden="true">RPO</span>
+                <div class="rto-copy">
+                  <h3>Recovery Point Objective</h3>
+                  <p>Maximum acceptable <strong>data loss</strong>.</p>
+                  <small>“How much recent data can we lose?” · Backup frequency</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout tip" role="note">
+              <i data-lucide="lightbulb" aria-hidden="true"></i>
+              <div><strong>Memory hook:</strong> RTO = <strong>T</strong>ime (downtime) · RPO = data l<strong>o</strong>ss (recovery point). RTO = 1 hour means “back within 1 hour.” RPO = 15 minutes means “lose at most 15 minutes of data.”</div>
+            </div>
+            <div class="callout trap" role="note">
+              <i data-lucide="octagon-x" aria-hidden="true"></i>
+              <div><strong>Traps:</strong> Swapping RTO and RPO · calling nightly backups “high availability” · saying Multi-AZ protects against a whole-region outage (that needs multi-region DR).</div>
+            </div>
+          </section>
+
+          <!-- 07 · Storage + compute + operations -->
+          <section class="lesson-section reveal" aria-labelledby="storage-compute">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">07</span>
+              <div class="section-head-text">
+                <p class="section-kicker">Pick the right building block</p>
+                <h2 id="storage-compute" data-toc="Storage, compute &amp; operations">Storage, compute &amp; operations basics</h2>
+              </div>
+              <span class="time-badge">5 min</span>
+            </div>
+
+            <h3>Object vs block storage</h3>
+            <div class="storage-grid">
+              <div class="storage-card">
+                <div class="storage-head">
+                  <span class="icon-tile violet"><i data-lucide="package" aria-hidden="true"></i></span>
+                  <div><h3>Amazon S3</h3><small>Object storage</small></div>
+                </div>
+                <p>Stores whole files as <strong>objects with metadata</strong>, accessed over HTTP APIs. Not a normal mountable disk for databases.</p>
+                <div class="chip-row"><span class="chip">Images &amp; videos</span><span class="chip">Web assets</span><span class="chip">Backups</span><span class="chip">Archives</span><span class="chip">Static websites</span></div>
+              </div>
+              <div class="storage-card">
+                <div class="storage-head">
+                  <span class="icon-tile"><i data-lucide="hard-drive" aria-hidden="true"></i></span>
+                  <div><h3>Amazon EBS</h3><small>Block storage</small></div>
+                </div>
+                <p>Provides <strong>virtual disk volumes attached to an EC2 instance</strong> — built for low-latency reads and writes.</p>
+                <div class="chip-row"><span class="chip">Databases</span><span class="chip">Operating system disks</span><span class="chip">File systems</span><span class="chip">Low-latency apps</span></div>
+              </div>
+            </div>
+
+            <h3 class="mt-22">VM vs container vs serverless</h3>
+            <div class="compute-grid">
+              <div class="compute-card">
+                <span class="icon-tile cyan"><i data-lucide="server" aria-hidden="true"></i></span>
+                <h3>Virtual Machine</h3>
+                <p>Virtualizes the hardware. Each VM runs its own operating system.</p>
+                <ul class="compute-specs">
+                  <li><i data-lucide="check" aria-hidden="true"></i> Stronger isolation</li>
+                  <li><i data-lucide="check" aria-hidden="true"></i> Slower boot time</li>
+                  <li><i data-lucide="check" aria-hidden="true"></i> Full OS control</li>
+                </ul>
+                <div class="chip-row"><span class="chip">Amazon EC2</span></div>
+              </div>
+              <div class="compute-card">
+                <span class="icon-tile violet"><i data-lucide="container" aria-hidden="true"></i></span>
+                <h3>Container</h3>
+                <p>Packages the app and its dependencies and shares the host OS kernel.</p>
+                <ul class="compute-specs">
+                  <li><i data-lucide="check" aria-hidden="true"></i> Fast startup &amp; lightweight</li>
+                  <li><i data-lucide="check" aria-hidden="true"></i> Weaker isolation than a VM</li>
+                  <li><i data-lucide="check" aria-hidden="true"></i> Portable across hosts</li>
+                </ul>
+                <div class="chip-row"><span class="chip">Amazon ECS</span><span class="chip">Docker</span></div>
+              </div>
+              <div class="compute-card">
+                <span class="icon-tile green"><i data-lucide="cloud-cog" aria-hidden="true"></i></span>
+                <h3>Serverless function</h3>
+                <p>Event-driven code with no servers to manage. Scales automatically and bills per execution.</p>
+                <ul class="compute-specs">
+                  <li><i data-lucide="check" aria-hidden="true"></i> Best for intermittent tasks</li>
+                  <li><i data-lucide="check" aria-hidden="true"></i> Cold starts are possible</li>
+                  <li><i data-lucide="check" aria-hidden="true"></i> No OS or server patching</li>
+                </ul>
+                <div class="chip-row"><span class="chip">AWS Lambda</span></div>
+              </div>
+            </div>
+
+            <div class="grid two mt-14">
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile amber"><i data-lucide="arrow-left-right" aria-hidden="true"></i></span><h3>Data transfer: egress</h3></div>
+                <p><strong>Ingress</strong> (data coming in) is usually free. <strong>Egress</strong> (data leaving the cloud) is usually charged — so it affects replication, backups and content delivery decisions.</p>
+              </div>
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile green"><i data-lucide="file-code-2" aria-hidden="true"></i></span><h3>Infrastructure as Code</h3></div>
+                <p>Define infrastructure in <strong>version-controlled files</strong>. You get repeatable provisioning, easier environment recreation, fewer configuration drift problems and an auditable change history.</p>
+              </div>
+            </div>
+
+            <div class="mini-card mt-14">
+              <div class="mini-head"><span class="icon-tile violet"><i data-lucide="eye" aria-hidden="true"></i></span><h3>Monitoring vs observability</h3></div>
+              <div class="grid two">
+                <p><strong>Monitoring</strong> watches <strong>known, predefined metrics</strong> and alerts — dashboards, thresholds, alarms.</p>
+                <p><strong>Observability</strong> uses rich telemetry — logs, metrics and traces — to investigate <strong>unknown failure modes</strong> in complex distributed systems.</p>
+              </div>
+            </div>
+
+            <div class="callout exam" role="note">
+              <i data-lucide="badge-check" aria-hidden="true"></i>
+              <div><strong>Exam rule:</strong> Object storage (S3) = whole files + metadata · Block storage (EBS) = virtual disks for low-latency databases and file systems · VM = strong isolation · Container = fast and lightweight · Serverless = no server management for intermittent workloads.</div>
+            </div>
+            <div class="callout trap" role="note">
+              <i data-lucide="octagon-x" aria-hidden="true"></i>
+              <div><strong>Trap:</strong> “Containers isolate better than VMs.” Wrong — VMs have stronger isolation because each has its own OS; containers share the host kernel.</div>
+            </div>
+          </section>
+
+          <!-- 08 · Ten traps -->
+          <section class="lesson-section reveal" aria-labelledby="traps">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">08</span>
+              <div class="section-head-text">
+                <p class="section-kicker">Recognise the wrong answers fast</p>
+                <h2 id="traps" data-toc="10 traps to reject">Ten traps to reject in MCQs</h2>
+              </div>
+              <span class="time-badge">3 min</span>
+            </div>
+
+            <p class="lead">Wrong options in the sample papers are usually not random — they recycle the same handful of misunderstandings. Learn to spot them instantly.</p>
+
+            <div class="trap-grid">
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">01</span><div><p class="trap-wrong">“The provider secures everything.”</p><p class="trap-right">The customer still secures <strong>data, identities, permissions and configurations</strong>.</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">02</span><div><p class="trap-wrong">“Cloud eliminates expenses.”</p><p class="trap-right">It shifts <strong>CapEx to OpEx</strong>; usage, storage and egress still cost money.</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">03</span><div><p class="trap-wrong">“Serverless means zero cold starts.”</p><p class="trap-right">Cold starts are possible. The real benefits are <strong>no server management and automatic scaling</strong>.</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">04</span><div><p class="trap-wrong">“Containers isolate better than VMs.”</p><p class="trap-right"><strong>VMs have stronger isolation</strong> — containers share the host kernel but start faster.</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">05</span><div><p class="trap-wrong">“Object storage is a mountable disk.”</p><p class="trap-right"><strong>Block storage</strong> serves disks and databases; <strong>object storage</strong> serves whole files and metadata.</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">06</span><div><p class="trap-wrong">“Stateless means no data.”</p><p class="trap-right">Stateless means <strong>no local session state</strong> — product data lives externally.</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">07</span><div><p class="trap-wrong">“RTO means data loss.”</p><p class="trap-right"><strong>RTO = downtime</strong> (time); <strong>RPO = data loss</strong> (recovery point).</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">08</span><div><p class="trap-wrong">“Fault tolerance is just backups.”</p><p class="trap-right">Fault tolerance keeps the system <strong>running through failure</strong> via redundancy and graceful degradation.</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">09</span><div><p class="trap-wrong">“Managed service means the provider owns my data and app logic.”</p><p class="trap-right">The customer keeps <strong>data, access and business logic</strong>; the provider reduces operational work.</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">10</span><div><p class="trap-wrong">“Egress is free.”</p><p class="trap-right">Data <strong>leaving</strong> the cloud is typically billed; ingress is usually free.</p></div></div>
+            </div>
+          </section>
+
+          <!-- 09 · Notebook summary -->
+          <section class="lesson-section reveal" aria-labelledby="summary">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">09</span>
+              <div class="section-head-text">
+                <p class="section-kicker">Your one-page recall sheet</p>
+                <h2 id="summary" data-toc="Notebook summary">Notebook summary — copy this</h2>
+              </div>
+              <span class="time-badge">2 min</span>
+            </div>
+
+            <p class="lead">If you remember only ten lines from Hour 1, make them these.</p>
+            <div class="summary-wrap">
+              <div class="summary-inner">
+                <div class="summary-top">
+                  <h3>Hour 01 · Cloud Foundations</h3>
+                  <button class="btn btn-soft btn-sm" id="copySummary" type="button"><i data-lucide="copy" aria-hidden="true"></i> Copy summary</button>
+                </div>
+                <ol class="summary-list" id="summaryText">
+                  <li><strong>Cloud</strong> = rent IT over the internet and pay for usage — not buying and running your own servers.</li>
+                  <li><strong>CapEx → OpEx:</strong> upfront hardware purchases become pay-as-you-go operating expenses.</li>
+                  <li><strong>Provider secures OF the cloud; customer secures IN the cloud</strong> — data, identities, permissions and configurations stay with the customer.</li>
+                  <li><strong>IaaS</strong> = most control · <strong>PaaS</strong> = deploy code without managing servers or OS · <strong>SaaS</strong> = finished app · managed / serverless = least operational overhead.</li>
+                  <li><strong>Region</strong> = geographic area · <strong>AZ</strong> = isolated data center(s) inside a region · <strong>Edge</strong> = near-user content delivery. Multi-AZ = HA inside a region; multi-region = DR, global latency or data residency.</li>
+                  <li><strong>Vertical scaling</strong> = bigger node · <strong>Horizontal scaling</strong> = more nodes · <strong>Stateless</strong> services (no local session state) scale horizontally most easily.</li>
+                  <li><strong>HA</strong> = minimize downtime · <strong>Fault tolerance</strong> = keep running through failure · <strong>DR</strong> = recover after a major outage · <strong>RTO = downtime, RPO = data loss.</strong></li>
+                  <li><strong>VM</strong> = strong isolation, own OS, slower boot · <strong>Container</strong> = shares host kernel, fast and lightweight · <strong>Serverless</strong> = no server management, automatic scaling, best for intermittent workloads (cold starts possible).</li>
+                  <li><strong>Object storage (S3)</strong> = whole files + metadata · <strong>Block storage (EBS)</strong> = virtual disks for low-latency databases and file systems.</li>
+                  <li><strong>Egress costs money</strong> · <strong>IaC</strong> = repeatable, versioned provisioning with less drift · <strong>Observability</strong> = unknown failure modes via rich telemetry; monitoring = known metrics and alerts.</li>
+                </ol>
+              </div>
+            </div>
+          </section>
+
+          <!-- 10 · Self-test -->
+          <section class="lesson-section reveal" aria-labelledby="quiz-title">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">10</span>
+              <div class="section-head-text">
+                <p class="section-kicker">Check yourself before Hour 2</p>
+                <h2 id="quiz-title" data-toc="Self-test: 10 questions">Self-test — 10 questions</h2>
+              </div>
+              <span class="time-badge">5 min</span>
+            </div>
+
+            <div class="quiz-top">
+              <p class="lead" style="margin:0;max-width:56ch">Answer without scrolling back first. Target <strong>8/10 or higher</strong> before moving to Hour 2.</p>
+              <div class="quiz-meta">
+                <span class="pill cyan">10 questions</span>
+                <span class="pill green">Instant score</span>
+                <span class="pill violet" id="quizBest">Best: —</span>
+              </div>
+            </div>
+
+            <div class="quiz-list" id="quizList"></div>
+
+            <div class="quiz-actions">
+              <button class="btn btn-primary" id="quizSubmit" type="button"><i data-lucide="sparkles" aria-hidden="true"></i> Check my answers</button>
+              <button class="btn btn-soft" id="quizReset" type="button" hidden><i data-lucide="rotate-ccw" aria-hidden="true"></i> Try again</button>
+              <span class="quiz-hint" id="quizHint">Pick one answer per question. Unanswered questions get flagged.</span>
+            </div>
+
+            <div class="quiz-result" id="quizResult" role="status" aria-live="polite">
+              <div class="score-ring" id="scoreRing">
+                <div class="score-value"><span id="scoreValue">0</span><small>/10</small></div>
+              </div>
+              <div class="score-copy">
+                <h3 id="scoreTitle">Result</h3>
+                <p id="scoreMessage"></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Completion -->
+          <div class="completion-card reveal">
+            <div class="completion-copy">
+              <p class="eyebrow">Finish line</p>
+              <h3>Finished Hour 1?</h3>
+              <p>Mark it complete and update your sprint progress. Next up: <strong>Hour 2 — Security + Networking</strong>, added to this same page once you are ready.</p>
+            </div>
+            <div class="completion-actions">
+              <button class="btn btn-primary" id="completeHour1" type="button" aria-pressed="false"><i data-lucide="check-circle" aria-hidden="true"></i> Mark Hour 1 complete</button>
+              <a class="btn btn-soft" href="#sprint-roadmap">Sprint map <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+    <!-- ============================== ROADMAP (future hours) ============================== -->
+    <section class="roadmap" id="sprint-roadmap" aria-labelledby="roadmap-title">
+      <div class="roadmap-head reveal">
+        <div>
+          <p class="eyebrow">One growing HTML page</p>
+          <h2 id="roadmap-title">The rest of your 10-hour sprint</h2>
+          <p>Hour 1 is live. Each next hour is added to this same page after you finish the previous one — same theme, same layout, one new set of notes and diagrams.</p>
+        </div>
+        <span class="pill violet"><i data-lucide="lock" aria-hidden="true" style="width:11px;height:11px"></i> 9 hours queued</span>
+      </div>
+      <div class="roadmap-grid">
+        <div class="roadmap-card locked reveal"><span class="roadmap-num" aria-hidden="true">02</span><div class="roadmap-copy"><h3>Security + Networking</h3><p>IAM, KMS, VPC, CloudFront, WAF</p></div><span class="roadmap-lock" aria-hidden="true"><i data-lucide="lock"></i></span></div>
+        <div class="roadmap-card locked reveal"><span class="roadmap-num" aria-hidden="true">03</span><div class="roadmap-copy"><h3>Storage, Databases, Compute &amp; Integration</h3><p>S3, RDS, DynamoDB, Lambda, SQS &amp; more</p></div><span class="roadmap-lock" aria-hidden="true"><i data-lucide="lock"></i></span></div>
+        <div class="roadmap-card locked reveal"><span class="roadmap-num" aria-hidden="true">04</span><div class="roadmap-copy"><h3>District Module 1</h3><p>A01–A30 concept drill</p></div><span class="roadmap-lock" aria-hidden="true"><i data-lucide="lock"></i></span></div>
+        <div class="roadmap-card locked reveal"><span class="roadmap-num" aria-hidden="true">05</span><div class="roadmap-copy"><h3>Module 2 — B01–B08</h3><p>Core case-study patterns</p></div><span class="roadmap-lock" aria-hidden="true"><i data-lucide="lock"></i></span></div>
+        <div class="roadmap-card locked reveal"><span class="roadmap-num" aria-hidden="true">06</span><div class="roadmap-copy"><h3>Module 2 — B09–B15</h3><p>Databases, caching &amp; networking</p></div><span class="roadmap-lock" aria-hidden="true"><i data-lucide="lock"></i></span></div>
+        <div class="roadmap-card locked reveal"><span class="roadmap-num" aria-hidden="true">07</span><div class="roadmap-copy"><h3>Module 2 — B16–B23</h3><p>Messaging, audit &amp; scaling</p></div><span class="roadmap-lock" aria-hidden="true"><i data-lucide="lock"></i></span></div>
+        <div class="roadmap-card locked reveal"><span class="roadmap-num" aria-hidden="true">08</span><div class="roadmap-copy"><h3>Module 2 — B24–B30</h3><p>Resilience &amp; operations</p></div><span class="roadmap-lock" aria-hidden="true"><i data-lucide="lock"></i></span></div>
+        <div class="roadmap-card locked reveal"><span class="roadmap-num" aria-hidden="true">09</span><div class="roadmap-copy"><h3>Timed Drill + Review</h3><p>25-question simulation</p></div><span class="roadmap-lock" aria-hidden="true"><i data-lucide="lock"></i></span></div>
+        <div class="roadmap-card locked reveal"><span class="roadmap-num" aria-hidden="true">10</span><div class="roadmap-copy"><h3>Final Recall</h3><p>Cheat sheet + weakest patterns</p></div><span class="roadmap-lock" aria-hidden="true"><i data-lucide="lock"></i></span></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span class="footer-brand"><i data-lucide="cloud" aria-hidden="true"></i> 10-Hour Cloud Sprint · India Skills 2027</span>
+      <span class="footer-meta"><span>Hour 1 of 10 live</span><span class="footer-dot" aria-hidden="true"></span><span>District Level MCQ Prep</span></span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top" title="Back to top"><i data-lucide="arrow-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <!-- ===== Embedded app logic · single-file universal study page ===== -->
+  <script>
+/* ==========================================================================
+   Cloud Computing · 10-Hour Sprint — app logic
+   One universal script: adding a new hour = add its panel in index.html,
+   flip unlocked to true in HOUR_META, and add its quiz data below.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  /* ---------------------------------------------------------------------
+     Sprint metadata — update this when a new hour is added.
+     --------------------------------------------------------------------- */
+  const HOUR_META = [
+    { hour: 1,  short: 'Foundations', title: 'Cloud Foundations', unlocked: true },
+    { hour: 2,  short: 'Security',    title: 'Security + Networking', unlocked: false },
+    { hour: 3,  short: 'Services',    title: 'Storage, Databases, Compute & Integration', unlocked: false },
+    { hour: 4,  short: 'Module 1',    title: 'District Module 1 — A01–A30', unlocked: false },
+    { hour: 5,  short: 'Cases 1–8',   title: 'Module 2 — B01–B08', unlocked: false },
+    { hour: 6,  short: 'Cases 9–15',  title: 'Module 2 — B09–B15', unlocked: false },
+    { hour: 7,  short: 'Cases 16–23', title: 'Module 2 — B16–B23', unlocked: false },
+    { hour: 8,  short: 'Cases 24–30', title: 'Module 2 — B24–B30', unlocked: false },
+    { hour: 9,  short: 'Drill',       title: 'Timed Drill + Review', unlocked: false },
+    { hour: 10, short: 'Recall',      title: 'Final Recall', unlocked: false }
+  ];
+
+  /* ---------------------------------------------------------------------
+     Tiny helpers
+     --------------------------------------------------------------------- */
+  const $  = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+  const pad2 = (n) => String(n).padStart(2, '0');
+
+  const store = {
+    get(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw === null ? fallback : JSON.parse(raw);
+      } catch (e) { return fallback; }
+    },
+    set(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+    }
+  };
+
+  let toastTimer = null;
+  const toastEl = $('#toast');
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add('show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toastEl.classList.remove('show'), 2800);
+  }
+
+  /* ---------------------------------------------------------------------
+     Theme toggle (persists in localStorage)
+     --------------------------------------------------------------------- */
+  const themeBtn = $('#themeToggle');
+  function syncThemeButton() {
+    if (!themeBtn) return;
+    const isDark = document.documentElement.dataset.theme !== 'light';
+    const label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    themeBtn.setAttribute('aria-label', label);
+    themeBtn.setAttribute('title', label);
+    themeBtn.setAttribute('aria-pressed', String(!isDark));
+  }
+  if (themeBtn) {
+    syncThemeButton();
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('cloud-sprint-theme', next); } catch (e) {}
+      syncThemeButton();
+    });
+  }
+
+  /* ---------------------------------------------------------------------
+     Hour switching + stepper
+     --------------------------------------------------------------------- */
+  let activeHour = 1;
+  let completedHours = store.get('cloud-sprint-completed', []);
+  if (!Array.isArray(completedHours)) completedHours = [];
+
+  const stepperEl = $('#stepper');
+  function isUnlocked(hour) {
+    const meta = HOUR_META.find((h) => h.hour === hour);
+    if (!meta || !meta.unlocked) return false;
+    return Boolean(document.querySelector('.hour-panel[data-hour="' + hour + '"]'));
+  }
+
+  function renderStepper() {
+    if (!stepperEl) return;
+    stepperEl.innerHTML = '';
+    HOUR_META.forEach((meta) => {
+      const unlocked = isUnlocked(meta.hour);
+      const done = completedHours.includes(meta.hour);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'step ' + (unlocked ? 'unlocked' : 'locked') + (meta.hour === activeHour ? ' active' : '') + (done ? ' completed' : '');
+      btn.setAttribute('aria-label', 'Hour ' + meta.hour + ': ' + meta.title + (unlocked ? '' : ' — locked, notes not added yet'));
+      if (meta.hour === activeHour) btn.setAttribute('aria-current', 'step');
+      btn.title = unlocked ? ('Hour ' + meta.hour + ' — ' + meta.title) : ('Hour ' + meta.hour + ' — ' + meta.title + ' (unlocks when notes are added)');
+      btn.innerHTML = '<span class="step-dot">' + (done ? '✓' : pad2(meta.hour)) + '</span><span class="step-label">' + meta.short + '</span>';
+      btn.addEventListener('click', () => {
+        if (!unlocked) {
+          showToast('Hour ' + meta.hour + ' unlocks when its notes are added to this page.');
+          return;
+        }
+        showHour(meta.hour, { scroll: true });
+      });
+      stepperEl.appendChild(btn);
+    });
+    const countEl = $('#unlockCount');
+    if (countEl) {
+      const unlockedCount = HOUR_META.filter((h) => isUnlocked(h.hour)).length;
+      countEl.textContent = unlockedCount + ' of 10 unlocked';
+    }
+  }
+
+  /* ---------------------------------------------------------------------
+     TOC (built from every h2[id] inside the active hour's .lesson)
+     --------------------------------------------------------------------- */
+  const tocEl = $('#toc');
+  let tocObserver = null;
+  function setActiveToc(id) {
+    $$('.toc-link').forEach((a) => a.classList.toggle('active', a.dataset.target === id));
+  }
+  function buildTOC(panel) {
+    if (!tocEl) return;
+    tocEl.innerHTML = '';
+    if (tocObserver) { tocObserver.disconnect(); tocObserver = null; }
+    if (!panel) return;
+    const headings = $$('.lesson h2[id]', panel);
+    headings.forEach((heading, index) => {
+      const link = document.createElement('a');
+      link.href = '#' + heading.id;
+      link.className = 'toc-link';
+      link.dataset.target = heading.id;
+      link.innerHTML = '<span class="toc-num">' + pad2(index + 1) + '</span><span>' + (heading.dataset.toc || heading.textContent) + '</span>';
+      link.addEventListener('click', () => setActiveToc(heading.id));
+      tocEl.appendChild(link);
+    });
+    if (!headings.length) return;
+    setActiveToc(headings[0].id);
+    if ('IntersectionObserver' in window) {
+      tocObserver = new IntersectionObserver((entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length) setActiveToc(visible[0].target.id);
+      }, { rootMargin: '-100px 0px -64% 0px', threshold: 0 });
+      headings.forEach((heading) => tocObserver.observe(heading));
+    }
+  }
+
+  /* ---------------------------------------------------------------------
+     Mermaid flowcharts
+     --------------------------------------------------------------------- */
+  let mermaidReady = false;
+  function initMermaid() {
+    if (!window.mermaid) return;
+    window.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'loose',
+      theme: 'base',
+      fontFamily: 'Inter, sans-serif',
+      themeVariables: {
+        darkMode: true,
+        background: '#081021',
+        primaryColor: '#12203c',
+        primaryTextColor: '#eaf2ff',
+        primaryBorderColor: '#38bdf8',
+        lineColor: '#7dd3fc',
+        secondaryColor: '#1e1b4b',
+        secondaryTextColor: '#e5edff',
+        secondaryBorderColor: '#a78bfa',
+        tertiaryColor: '#0b1222',
+        tertiaryTextColor: '#dbeafe',
+        tertiaryBorderColor: '#334155',
+        edgeLabelBackground: '#0b1222',
+        clusterBkg: '#0f1a33',
+        clusterBorder: '#334155',
+        fontSize: '14px'
+      },
+      flowchart: { curve: 'basis', padding: 14, nodeSpacing: 34, rankSpacing: 42, useMaxWidth: true, htmlLabels: false }
+    });
+    mermaidReady = true;
+  }
+  function fontsSettled() {
+    if (!document.fonts || !document.fonts.ready) return Promise.resolve();
+    const timeout = new Promise((resolve) => window.setTimeout(resolve, 2000));
+    return Promise.race([document.fonts.ready, timeout]);
+  }
+  async function renderDiagrams(panel) {
+    if (!mermaidReady || !panel) return;
+    const nodes = $$('.mermaid', panel).filter((el) => el.dataset.processed !== 'true');
+    if (!nodes.length) return;
+    try {
+      // Wait for webfonts so Mermaid measures label widths with the final font.
+      await fontsSettled();
+      const pending = $$('.mermaid', panel).filter((el) => el.dataset.processed !== 'true');
+      if (!pending.length) return;
+      await window.mermaid.run({ nodes: pending });
+    } catch (err) {
+      if (window.console) console.warn('Mermaid render failed:', err);
+    }
+  }
+
+  /* ---------------------------------------------------------------------
+     Reveal-on-scroll
+     --------------------------------------------------------------------- */
+  let revealObserver = null;
+  function observeReveals(root) {
+    if (!revealObserver) return;
+    $$('.reveal:not(.in-view)', root || document).forEach((el) => revealObserver.observe(el));
+  }
+  function initReveal() {
+    if (!('IntersectionObserver' in window)) {
+      $$('.reveal').forEach((el) => el.classList.add('in-view'));
+      return;
+    }
+    revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -7% 0px', threshold: 0.04 });
+    observeReveals(document);
+  }
+
+  function showHour(hour, options) {
+    const opts = options || {};
+    const target = document.querySelector('.hour-panel[data-hour="' + hour + '"]');
+    if (!target || !HOUR_META.some((h) => h.hour === hour && isUnlocked(h.hour))) {
+      showToast('Hour ' + hour + ' notes have not been added yet.');
+      return;
+    }
+    activeHour = hour;
+    $$('.hour-panel').forEach((panel) => {
+      panel.hidden = Number(panel.dataset.hour) !== hour;
+    });
+    renderStepper();
+    buildTOC(target);
+    observeReveals(target);
+    renderDiagrams(target);
+    if (opts.scroll) {
+      const hero = $('.hour-hero', target);
+      if (hero) {
+        const y = window.scrollY + hero.getBoundingClientRect().top - 86;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    }
+  }
+
+  /* ---------------------------------------------------------------------
+     Hour 1 checklist (persisted)
+     --------------------------------------------------------------------- */
+  const CHECK_KEYS = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'quiz'];
+  let checklistState = store.get('cloud-sprint-h1-checklist', {});
+  if (!checklistState || typeof checklistState !== 'object') checklistState = {};
+  function syncChecklistUI() {
+    let done = 0;
+    $$('.check-item input').forEach((cb) => {
+      const key = cb.dataset.check;
+      cb.checked = Boolean(checklistState[key]);
+      cb.closest('.check-item').classList.toggle('checked', cb.checked);
+      if (cb.checked) done += 1;
+    });
+    const count = $('#checkCount');
+    if (count) count.textContent = done + ' / ' + CHECK_KEYS.length;
+  }
+  function setChecklistItem(key, value) {
+    checklistState[key] = Boolean(value);
+    store.set('cloud-sprint-h1-checklist', checklistState);
+    syncChecklistUI();
+  }
+  $$('.check-item input').forEach((cb) => {
+    cb.addEventListener('change', () => setChecklistItem(cb.dataset.check, cb.checked));
+  });
+
+  /* ---------------------------------------------------------------------
+     Summary copy
+     --------------------------------------------------------------------- */
+  function fallbackCopy(text) {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
+    area.remove();
+    return copied;
+  }
+  const copyBtn = $('#copySummary');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      const items = $$('#summaryText li').map((li, i) => (i + 1) + '. ' + li.textContent.replace(/\s+/g, ' ').trim());
+      const text = items.join('\n');
+      const onCopied = () => showToast('Hour 1 notebook summary copied to clipboard.');
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(onCopied).catch(() => {
+          if (fallbackCopy(text)) onCopied(); else showToast('Could not copy automatically — select the summary manually.');
+        });
+      } else if (fallbackCopy(text)) {
+        onCopied();
+      } else {
+        showToast('Could not copy automatically — select the summary manually.');
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------------------
+     Hour 1 quiz
+     --------------------------------------------------------------------- */
+  const QUIZ_DATA = [
+    {
+      q: 'Which service model gives the customer the most control?',
+      options: ['IaaS', 'PaaS', 'SaaS', 'Serverless functions'],
+      answer: 0,
+      why: 'IaaS gives you raw compute, storage and networking. You manage the OS, runtime, apps and data, so you keep the most control.'
+    },
+    {
+      q: 'Under the shared responsibility model, who secures customer data and IAM permissions?',
+      options: ['The provider', 'The customer', 'Both equally', 'External auditors'],
+      answer: 1,
+      why: 'The provider secures the infrastructure OF the cloud. The customer always owns data, identities, permissions and configurations IN the cloud.'
+    },
+    {
+      q: 'What is the main purpose of deploying across multiple Availability Zones?',
+      options: ['Lower storage costs', 'Global content delivery only', 'Fault isolation and high availability within a region', 'Stronger encryption automatically'],
+      answer: 2,
+      why: 'AZs are isolated data centers inside a region. Spreading workloads across them gives fault isolation and high availability without going multi-region.'
+    },
+    {
+      q: 'What is the difference between vertical and horizontal scaling?',
+      options: ['Vertical adds more nodes; horizontal makes one node bigger', 'Vertical makes one node bigger; horizontal adds more nodes', 'Both only add more nodes', 'Vertical is only for serverless; horizontal is only for VMs'],
+      answer: 1,
+      why: 'Vertical scaling makes one node bigger (more CPU/RAM). Horizontal scaling adds more nodes behind a load balancer.'
+    },
+    {
+      q: 'Which pair correctly defines RTO and RPO?',
+      options: ['RTO = max data loss; RPO = max downtime', 'RTO = max downtime; RPO = max data loss', 'RTO = recovery cost; RPO = recovery time', 'RTO = number of regions; RPO = number of replicas'],
+      answer: 1,
+      why: 'RTO = Recovery Time Objective (maximum acceptable downtime). RPO = Recovery Point Objective (maximum acceptable data loss). Remember: RTO = Time, RPO = data loss.'
+    },
+    {
+      q: 'Which statement about VMs, containers and serverless is correct?',
+      options: ['VMs share the host kernel and boot faster than containers', 'Containers provide stronger isolation than VMs', 'Containers share the host kernel and start faster than VMs', 'Serverless functions always run on dedicated servers'],
+      answer: 2,
+      why: 'Containers share the host OS kernel, so they start faster and are lighter — but VMs provide stronger isolation because each VM has its own OS.'
+    },
+    {
+      q: 'A team has sporadic backend tasks and wants zero server management. Which is the best fit?',
+      options: ['Amazon EC2', 'Containers on EC2', 'Serverless functions such as AWS Lambda', 'A self-managed database on EC2'],
+      answer: 2,
+      why: 'Serverless functions remove server management, scale automatically and charge per execution — ideal for intermittent tasks. Cold starts are possible.'
+    },
+    {
+      q: 'Which storage type is better for a low-latency database volume?',
+      options: ['Amazon S3', 'Amazon EBS', 'Amazon CloudFront', 'Amazon Route 53'],
+      answer: 1,
+      why: 'EBS provides block storage volumes for EC2 — built for low-latency disks, file systems and databases. S3 is object storage.'
+    },
+    {
+      q: 'What does shifting from CapEx to OpEx mean in cloud computing?',
+      options: ['Buying more servers upfront', 'Eliminating all IT costs', 'Shifting from upfront hardware purchases to usage-based operating expenses', 'Converting operating expenses back into capital expenses'],
+      answer: 2,
+      why: 'CapEx is upfront spending on hardware and facilities. Cloud shifts spending to OpEx: pay-as-you-go usage. It does not eliminate costs.'
+    },
+    {
+      q: 'What is the difference between high availability and fault tolerance?',
+      options: ['HA aims for zero interruption; fault tolerance only minimizes downtime', 'Fault tolerance only means keeping backups', 'HA minimizes downtime and recovers quickly; fault tolerance keeps the system running through a failure', 'They are identical concepts'],
+      answer: 2,
+      why: 'HA minimizes downtime and recovers quickly through redundancy/failover. Fault tolerance keeps the system operating through a component failure. DR recovers after a major outage.'
+    }
+  ];
+
+  const quizList = $('#quizList');
+  const quizSubmit = $('#quizSubmit');
+  const quizReset = $('#quizReset');
+  const quizResult = $('#quizResult');
+  const quizHint = $('#quizHint');
+  let quizSubmitted = false;
+
+  function renderQuiz() {
+    if (!quizList) return;
+    quizList.innerHTML = QUIZ_DATA.map((item, qi) => {
+      const options = item.options.map((opt, oi) =>
+        '<label class="quiz-option" data-opt="' + oi + '">' +
+          '<input type="radio" name="q' + qi + '" value="' + oi + '">' +
+          '<span class="quiz-radio" aria-hidden="true"></span>' +
+          '<span class="opt-letter" aria-hidden="true">' + 'ABCD'[oi] + '</span>' +
+          '<span class="opt-text">' + opt + '</span>' +
+        '</label>'
+      ).join('');
+      return '<article class="quiz-item" data-q="' + qi + '">' +
+        '<div class="quiz-q"><span class="quiz-num" aria-hidden="true">' + pad2(qi + 1) + '</span>' +
+        '<p id="qtext-' + qi + '">' + item.q + '</p></div>' +
+        '<div class="quiz-options" role="radiogroup" aria-labelledby="qtext-' + qi + '">' + options + '</div>' +
+        '<p class="quiz-explain"><strong>Why:</strong> ' + item.why + '</p>' +
+      '</article>';
+    }).join('');
+  }
+
+  function refreshBestBadge(score) {
+    const badge = $('#quizBest');
+    if (!badge) return;
+    const stored = Number(store.get('cloud-sprint-h1-best', 0)) || 0;
+    const best = Math.max(stored, typeof score === 'number' ? score : 0);
+    badge.textContent = best > 0 ? 'Best: ' + best + '/10' : 'Best: —';
+  }
+
+  function resetQuiz() {
+    quizSubmitted = false;
+    renderQuiz();
+    if (quizList) quizList.classList.remove('quiz-locked');
+    if (quizResult) quizResult.classList.remove('show');
+    if (quizSubmit) quizSubmit.hidden = false;
+    if (quizReset) quizReset.hidden = true;
+    if (quizHint) quizHint.textContent = 'Pick one answer per question. Unanswered questions get flagged.';
+  }
+
+  if (quizList) {
+    quizList.addEventListener('change', (event) => {
+      if (quizSubmitted) return;
+      const input = event.target.closest('input[type="radio"]');
+      if (!input) return;
+      const item = input.closest('.quiz-item');
+      $$('.quiz-option', item).forEach((label) => label.classList.toggle('selected', label.contains(input)));
+      item.classList.remove('needs-answer');
+    });
+  }
+
+  if (quizSubmit) {
+    quizSubmit.addEventListener('click', () => {
+      if (quizSubmitted) return;
+      const answers = QUIZ_DATA.map((_, qi) => {
+        const selected = quizList.querySelector('input[name="q' + qi + '"]:checked');
+        return selected ? Number(selected.value) : null;
+      });
+      const missing = answers.findIndex((value) => value === null);
+      if (missing !== -1) {
+        const item = quizList.querySelector('.quiz-item[data-q="' + missing + '"]');
+        if (item) {
+          item.classList.add('needs-answer');
+          item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          window.setTimeout(() => item.classList.remove('needs-answer'), 2200);
+        }
+        showToast('Answer question ' + (missing + 1) + ' before checking.');
+        return;
+      }
+
+      quizSubmitted = true;
+      let score = 0;
+      QUIZ_DATA.forEach((item, qi) => {
+        const itemEl = quizList.querySelector('.quiz-item[data-q="' + qi + '"]');
+        itemEl.classList.add('checked');
+        $$('input', itemEl).forEach((input) => { input.disabled = true; });
+        $$('.quiz-option', itemEl).forEach((label) => {
+          const optIndex = Number(label.dataset.opt);
+          label.classList.remove('selected');
+          if (optIndex === item.answer) label.classList.add('is-correct');
+          if (answers[qi] === optIndex && optIndex !== item.answer) label.classList.add('is-wrong');
+        });
+        if (answers[qi] === item.answer) score += 1;
+      });
+
+      const previousBest = Number(store.get('cloud-sprint-h1-best', 0)) || 0;
+      if (score > previousBest) store.set('cloud-sprint-h1-best', score);
+      refreshBestBadge(score);
+      if (score >= 8) setChecklistItem('quiz', true);
+
+      const ring = $('#scoreRing');
+      ring.style.setProperty('--pct', String(score * 10));
+      ring.classList.remove('good', 'mid', 'low');
+      ring.classList.add(score >= 8 ? 'good' : score >= 6 ? 'mid' : 'low');
+      $('#scoreValue').textContent = String(score);
+
+      let title = '';
+      let message = '';
+      if (score >= 9) {
+        title = 'Exam-ready foundation.';
+        message = 'Outstanding. You know the Hour 1 mental model — continue to Hour 2 with confidence.';
+      } else if (score >= 7) {
+        title = 'Solid work — review your misses.';
+        message = 'Reread the sections for the questions you missed, then continue to Hour 2. Target 8/10 before moving on.';
+      } else {
+        title = 'Revisit Hour 1 before moving on.';
+        message = 'Reread the weak sections and retake the quiz. Aim for at least 8/10 before starting Hour 2.';
+      }
+      $('#scoreTitle').textContent = title;
+      $('#scoreMessage').textContent = message;
+      quizResult.classList.add('show');
+      quizList.classList.add('quiz-locked');
+      quizSubmit.hidden = true;
+      quizReset.hidden = false;
+      if (quizHint) quizHint.textContent = 'Every answer now shows the correct option and why. Review the misses, then try again.';
+      window.setTimeout(() => quizResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
+    });
+  }
+
+  if (quizReset) {
+    quizReset.addEventListener('click', () => {
+      resetQuiz();
+      const first = $('.quiz-item', quizList);
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
+  /* ---------------------------------------------------------------------
+     Mark Hour 1 complete
+     --------------------------------------------------------------------- */
+  const completeBtn = $('#completeHour1');
+  function updateCompleteButton() {
+    if (!completeBtn) return;
+    const done = completedHours.includes(1);
+    completeBtn.classList.toggle('is-done', done);
+    completeBtn.setAttribute('aria-pressed', String(done));
+    completeBtn.innerHTML = done
+      ? '<i data-lucide="check-circle-2" aria-hidden="true"></i> Hour 1 completed'
+      : '<i data-lucide="check-circle" aria-hidden="true"></i> Mark Hour 1 complete';
+    if (window.lucide) window.lucide.createIcons();
+  }
+  if (completeBtn) {
+    completeBtn.addEventListener('click', () => {
+      const done = completedHours.includes(1);
+      if (done) {
+        completedHours = completedHours.filter((hour) => hour !== 1);
+        showToast('Hour 1 marked as not completed.');
+      } else {
+        completedHours = completedHours.concat(1).filter((hour, index, list) => list.indexOf(hour) === index);
+        showToast('Hour 1 complete. Great progress!');
+      }
+      store.set('cloud-sprint-completed', completedHours);
+      renderStepper();
+      updateCompleteButton();
+    });
+  }
+
+  /* ---------------------------------------------------------------------
+     Scroll progress + back-to-top
+     --------------------------------------------------------------------- */
+  const scrollBar = $('#scrollBar');
+  const toTop = $('#toTop');
+  let scrollTick = null;
+  function updateScrollUI() {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    if (scrollBar) scrollBar.style.width = progress + '%';
+    if (toTop) toTop.classList.toggle('show', window.scrollY > 700);
+    scrollTick = null;
+  }
+  function requestScrollUpdate() {
+    if (scrollTick !== null) return;
+    scrollTick = window.requestAnimationFrame(updateScrollUI);
+  }
+  window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+  window.addEventListener('resize', requestScrollUpdate);
+  if (toTop) {
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+
+  /* ---------------------------------------------------------------------
+     Boot
+     --------------------------------------------------------------------- */
+  function boot() {
+    initReveal();
+    initMermaid();
+    renderStepper();
+    renderQuiz();
+    refreshBestBadge();
+    syncChecklistUI();
+    updateCompleteButton();
+
+    const initialPanel = document.querySelector('.hour-panel[data-hour="' + activeHour + '"]');
+    if (initialPanel) {
+      $$('.hour-panel').forEach((panel) => { panel.hidden = panel !== initialPanel; });
+      buildTOC(initialPanel);
+      observeReveals(initialPanel);
+      renderDiagrams(initialPanel);
+    }
+    if (window.lucide) window.lucide.createIcons();
+    updateScrollUI();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+
+  </script>
+</body>
+</html>
