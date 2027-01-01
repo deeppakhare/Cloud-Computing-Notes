@@ -656,6 +656,96 @@
             </div>
           </section>
 
+          <!-- 09 · Notebook summary -->
+          <section class="lesson-section reveal" aria-labelledby="s4-summary">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">09</span>
+              <div class="section-head-text">
+                <p class="section-kicker">Your one-page recall sheet</p>
+                <h2 id="s4-summary" data-toc="Summary & answer key">Notebook summary — copy this</h2>
+              </div>
+              <span class="time-badge">2 min</span>
+            </div>
+
+            <p class="lead">If you remember only twelve lines from Hour 4, make them these. The full A01–A30 answer key follows for a final self-check.</p>
+            <div class="summary-wrap">
+              <div class="summary-inner">
+                <div class="summary-top">
+                  <h3>Hour 04 · District Module 1 — A01–A30</h3>
+                  <button class="btn btn-soft btn-sm" type="button" data-copy-summary><i data-lucide="copy" aria-hidden="true"></i> Copy summary</button>
+                </div>
+                <ol class="summary-list" data-summary-list>
+                  <li><strong>Shared responsibility:</strong> provider secures the infrastructure <strong>OF</strong> the cloud; the customer secures data, identities, configurations, applications and usage <strong>IN</strong> the cloud.</li>
+                  <li><strong>Regions &amp; AZs:</strong> AZs are isolated data centers within a low-latency region. Spreading workloads across AZs isolates failures, reduces latency and enables high availability.</li>
+                  <li><strong>HA vs fault tolerance:</strong> HA minimizes downtime and recovers quickly; fault tolerance keeps operating through a component failure with redundancy and graceful degradation.</li>
+                  <li><strong>RTO / RPO:</strong> RTO = maximum acceptable downtime; RPO = maximum acceptable data loss. They set backup, replication and failover design.</li>
+                  <li><strong>Elasticity &amp; scaling:</strong> elasticity adds/removes capacity automatically with demand. Vertical = bigger node; horizontal = more nodes behind a load balancer.</li>
+                  <li><strong>Stateless design:</strong> keep session state in a shared store so any instance can serve any request — essential for horizontal scaling and failover.</li>
+                  <li><strong>Cost literacy:</strong> CapEx → OpEx pay-as-you-go. Egress (data leaving) is commonly billed. Tags map spend to owners; right-sizing balances utilization, performance and cost.</li>
+                  <li><strong>Storage &amp; caching:</strong> object storage = large immutable files + metadata; block storage = low-latency filesystems and databases. Caches offload repeated reads; lifecycle policies define retention, archival and deletion.</li>
+                  <li><strong>Security &amp; identity:</strong> least privilege shrinks blast radius; encrypt at rest and in transit; KMS centralizes rotation/audit/access; federation uses the corporate IdP for SSO; multi-account boundaries limit blast radius and simplify billing.</li>
+                  <li><strong>Operations &amp; observability:</strong> managed services remove patching/scaling/backups; IaC gives repeatable version-controlled provisioning; observability explores unknown failure modes with rich telemetry; control mapping + continuous evidence supports audits.</li>
+                  <li><strong>Compute models:</strong> serverless removes server management and scales automatically for intermittent tasks — with cold starts, timeouts and concurrency limits. Containers share the host kernel and start fast; VMs isolate more strongly.</li>
+                  <li><strong>Network &amp; change discipline:</strong> plan non-overlapping CIDRs before peering. Use reviews, staged rollouts and rollback plans for production changes; edge CDN places content near users to cut latency.</li>
+                </ol>
+              </div>
+            </div>
+            
+
+            <h3 class="mt-22">Quick answer key — A01–A30</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>QID</th><th>Concept</th><th>One-line answer</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>A01</strong></td><td>Shared responsibility</td><td>Provider secures infra; customer secures data, IAM, config, usage</td></tr>
+                  <tr><td><strong>A02</strong></td><td>Regions & AZs</td><td>Isolate failures and reduce latency across separate AZs in a region</td></tr>
+                  <tr><td><strong>A03</strong></td><td>CapEx → OpEx</td><td>Upfront hardware purchases → pay-as-you-go consumption</td></tr>
+                  <tr><td><strong>A04</strong></td><td>Elasticity</td><td>Automatically add/remove capacity as demand changes</td></tr>
+                  <tr><td><strong>A05</strong></td><td>Vertical vs horizontal</td><td>Bigger node vs more nodes behind a load balancer</td></tr>
+                  <tr><td><strong>A06</strong></td><td>High availability</td><td>Eliminate single points of failure with redundancy across failure domains</td></tr>
+                  <tr><td><strong>A07</strong></td><td>Fault tolerance</td><td>Keep operating through component failure via redundancy + graceful degradation</td></tr>
+                  <tr><td><strong>A08</strong></td><td>Stateless scaling</td><td>Externalize session data; any instance serves any request</td></tr>
+                  <tr><td><strong>A09</strong></td><td>Object vs block</td><td>Objects = large immutable files + metadata; blocks = low-latency FS/databases</td></tr>
+                  <tr><td><strong>A10</strong></td><td>Egress cost</td><td>Data leaving the cloud is billed; shapes replication, backups, CDN</td></tr>
+                  <tr><td><strong>A11</strong></td><td>Managed services</td><td>Provider abstracts patching/scaling/backups; focus on app value</td></tr>
+                  <tr><td><strong>A12</strong></td><td>IaC</td><td>Repeatable, version-controlled provisioning; reduces drift</td></tr>
+                  <tr><td><strong>A13</strong></td><td>Observability</td><td>Explore unknown failure modes with rich telemetry vs predefined monitoring</td></tr>
+                  <tr><td><strong>A14</strong></td><td>Caching</td><td>Serve repeated reads from memory/nearby store; lower latency and backend load</td></tr>
+                  <tr><td><strong>A15</strong></td><td>Auto scaling policies</td><td>Metric-driven scaling (CPU, requests, queue depth) matches capacity to demand</td></tr>
+                  <tr><td><strong>A16</strong></td><td>RTO / RPO</td><td>Max downtime / max acceptable data loss</td></tr>
+                  <tr><td><strong>A17</strong></td><td>Least privilege</td><td>Only necessary actions; shrinks blast radius</td></tr>
+                  <tr><td><strong>A18</strong></td><td>Encryption</td><td>Both at rest and in transit for sensitive data</td></tr>
+                  <tr><td><strong>A19</strong></td><td>KMS</td><td>Central rotation, auditing and controlled key access</td></tr>
+                  <tr><td><strong>A20</strong></td><td>Federation</td><td>Corporate IdP + SSO; lifecycle management; less credential sprawl</td></tr>
+                  <tr><td><strong>A21</strong></td><td>Tags / allocation</td><td>Map spend to teams/projects for accountability and budgets</td></tr>
+                  <tr><td><strong>A22</strong></td><td>Right-sizing</td><td>Analyze utilization; adjust instance sizes/storage tiers over time</td></tr>
+                  <tr><td><strong>A23</strong></td><td>Serverless</td><td>No server management, automatic scaling; intermittent workloads</td></tr>
+                  <tr><td><strong>A24</strong></td><td>Containers vs VMs</td><td>Share kernel + fast start vs stronger isolation + slower boot</td></tr>
+                  <tr><td><strong>A25</strong></td><td>Lifecycle policies</td><td>Retention, archival, deletion across each dataset’s lifecycle</td></tr>
+                  <tr><td><strong>A26</strong></td><td>Multi-account</td><td>Separate environments/teams → blast-radius limits, budgets, guardrails</td></tr>
+                  <tr><td><strong>A27</strong></td><td>CIDR planning</td><td>Plan non-overlapping CIDRs before VPC peering</td></tr>
+                  <tr><td><strong>A28</strong></td><td>Compliance mapping</td><td>Map controls to workloads + continuous evidence for audits</td></tr>
+                  <tr><td><strong>A29</strong></td><td>Edge / CDN</td><td>Place content near users; lower latency and origin load</td></tr>
+                  <tr><td><strong>A30</strong></td><td>Change management</td><td>Reviews, staged rollouts, rollback plans for production changes</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 10 · Self-test -->
+          <section class="lesson-section reveal" aria-labelledby="s4-quiz">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">10</span>
+              <div class="section-head-text">
+                <p class="section-kicker">Check yourself before Hour 5</p>
+                <h2 id="s4-quiz" data-toc="Self-test: 10 questions">Self-test — 10 questions</h2>
+              </div>
+              <span class="time-badge">6 min</span>
+            </div>
+
+            <div class="quiz-mount" data-quiz="4"></div>
+          </section>
+
           <!-- Completion -->
           <div class="completion-card reveal">
             <div class="completion-copy">
