@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cloud Computing 10-Hour Sprint — India Skills 2027 District Level MCQ notes. Hour 5: Module 2 case-study patterns B01–B08 — read replicas, OAC, DynamoDB keys, SQS back-pressure, NAT egress, actionable alerts, lifecycle and p95 scaling.">
+  <meta name="theme-color" content="#060a14">
+  <meta name="color-scheme" content="dark light">
+  <title>Hour 05 · Module 2 — B01–B08 — 10-Hour Cloud Sprint</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2367e8f9'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='24' height='24' rx='6' fill='url(%23g)'/%3E%3Cpath d='M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z' fill='none' stroke='%23041018' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <!-- Avoid theme flash + mark JS as available -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cloud-sprint-theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+      } catch (e) {}
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#lesson-5">Skip to notes</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- ============================== HEADER ============================== -->
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html#top" aria-label="10-Hour Cloud Sprint home">
+        <span class="brand-mark" aria-hidden="true"><i data-lucide="cloud"></i></span>
+        <span class="brand-copy">
+          <strong>10-Hour Cloud Sprint</strong>
+          <small>India Skills 2027 · District MCQ</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <span class="header-pill"><i aria-hidden="true"></i> <span data-live-pill>10 hours live</span></span>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch colour theme" title="Switch light / dark theme">
+          <span class="theme-icon sun" aria-hidden="true"><i data-lucide="sun"></i></span>
+          <span class="theme-icon moon" aria-hidden="true"><i data-lucide="moon"></i></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="shell">
+    <!-- ============================== SPRINT MAP ============================== -->
+    <section class="sprint-map" aria-label="10-hour sprint progress">
+      <div class="sprint-map-head">
+        <p class="eyebrow">Your 10-hour sprint map</p>
+        <span class="sprint-count"><b id="unlockCount">10 of 10 unlocked</b> · click any hour to switch</span>
+      </div>
+      <div class="stepper-scroll">
+        <div class="stepper" id="stepper" role="navigation" aria-label="Study hours"></div>
+      </div>
+    </section>
+
+    <!-- ============================== HOUR 05 ============================== -->
+    <article class="hour-panel" id="hour-5" data-hour="5">
+      <header class="hour-hero">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Hour 05 of 10</span>
+            <span class="sep" aria-hidden="true">/</span>
+            <span>50-minute block</span>
+          </div>
+          <h1>Case Patterns <span class="gradient-text">B01–B08</span></h1>
+          <p class="hero-sub">Eight district case studies, one repeatable method: read the guardrail, name the pattern, reject the absolute. Covers read replicas, S3 private delivery, DynamoDB hot partitions, SQS back-pressure, NAT egress, actionable alerts, lifecycle and latency scaling.</p>
+          <div class="hero-stats" aria-label="Hour 5 at a glance">
+            <span class="hero-stat"><i data-lucide="timer" aria-hidden="true"></i> 50 min</span>
+            <span class="hero-stat"><i data-lucide="briefcase" aria-hidden="true"></i> 8 case drills</span>
+            <span class="hero-stat"><i data-lucide="workflow" aria-hidden="true"></i> Case flows + pipeline</span>
+            <span class="hero-stat"><i data-lucide="circle-help" aria-hidden="true"></i> 10-question quiz</span>
+          </div>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#s5-decode"><i data-lucide="play" aria-hidden="true"></i> Start the lesson</a>
+            <a class="btn btn-ghost" href="#s5-quiz"><i data-lucide="sparkles" aria-hidden="true"></i> Jump to self-test</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <span class="hero-orbit one"></span>
+          <span class="hero-orbit two"></span>
+          <div class="blueprint-card">
+            <div class="blueprint-top"><span>Hour 05 · Blueprint</span><strong>CASES-B01-08</strong></div>
+            <div class="cloud-chip">
+              <span class="bubble"><i data-lucide="briefcase"></i></span>
+              <span><strong>Case Pattern Lab</strong><small>Guardrail → pattern → answer</small></span>
+            </div>
+            <ul class="blueprint-list">
+              <li><span class="num">01</span> B01–B02 · Read replicas &amp; private delivery <span class="ok"><i data-lucide="check"></i></span></li>
+              <li><span class="num">02</span> B03–B04 · Hot partitions &amp; back-pressure <span class="ok"><i data-lucide="check"></i></span></li>
+              <li><span class="num">03</span> B05–B06 · Private egress &amp; alerts <span class="ok"><i data-lucide="check"></i></span></li>
+              <li><span class="num">04</span> B07–B08 · Lifecycle &amp; latency scaling <span class="ok"><i data-lucide="check"></i></span></li>
+            </ul>
+          </div>
+          <span class="float-chip chip-a"><i data-lucide="shield-check"></i> Keep BPA on + OAC, not public buckets</span>
+          <span class="float-chip chip-b"><i data-lucide="inbox"></i> S3 spike → SQS → Lambda(5) + DLQ</span>
+        </div>
+      </header>
+
+      <div class="hour-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="Hour 5 navigation and checklist">
+          <div class="side-card toc-card">
+            <p class="side-title"><i data-lucide="list" aria-hidden="true"></i> On this page</p>
+            <nav class="toc" data-toc aria-label="Hour 5 sections"></nav>
+          </div>
+          <div class="side-card checklist-card">
+            <p class="side-title"><i data-lucide="circle-check-big" aria-hidden="true"></i> Hour 5 checklist</p>
+            <div class="checklist">
+              <label class="check-item"><input type="checkbox" data-check="c1"><span>I can apply B01 read replicas + Multi-AZ and B02 private CloudFront OAC delivery</span></label>
+              <label class="check-item"><input type="checkbox" data-check="c2"><span>I can fix B03 DynamoDB hot partitions with high-cardinality keys, adaptive capacity and batching</span></label>
+              <label class="check-item"><input type="checkbox" data-check="c3"><span>I can design B04 S3 → SQS → Lambda back-pressure with reserved concurrency and DLQ redrive</span></label>
+              <label class="check-item"><input type="checkbox" data-check="c4"><span>I can explain B05 private-subnet NAT egress with no public IPs</span></label>
+              <label class="check-item"><input type="checkbox" data-check="c5"><span>I can build B06 actionable 5XX alarms with SNS, runbooks and dashboards</span></label>
+              <label class="check-item"><input type="checkbox" data-check="c6"><span>I can explain B07 lifecycle cost vs retrieval latency and restore windows</span></label>
+              <label class="check-item"><input type="checkbox" data-check="c7"><span>I can choose B08 p95 target tracking with floor/ceiling and capacity provider balancing</span></label>
+              <label class="check-item"><input type="checkbox" data-check="quiz"><span>I scored 8/10 or higher on the self-test</span></label>
+            </div>
+            <div class="side-progress"><span>Checklist done</span><strong data-check-count>0 / 8</strong></div>
+          </div>
+        </aside>
+
+        <!-- Lesson -->
+        <div class="lesson" id="lesson-5">
+
+          <!-- 50-minute study route -->
+          <div class="route-card reveal" aria-label="Suggested 50-minute study route">
+            <div class="route-head">
+              <p class="eyebrow">Your 50-minute route</p>
+              <span class="route-note">Cover the answer first, then check the card.</span>
+            </div>
+            <ol class="route-steps">
+              <li><span class="route-time">0–5 min</span><span class="route-label">Decode method + B01–B02 read scaling & private delivery</span></li>
+              <li><span class="route-time">5–19 min</span><span class="route-label">B03–B04 hot partitions, SQS back-pressure and the event pipeline</span></li>
+              <li><span class="route-time">19–33 min</span><span class="route-label">B05–B06 private patching path + actionable alerts</span></li>
+              <li><span class="route-time">33–44 min</span><span class="route-label">B07–B08 lifecycle track + p95 target tracking</span></li>
+              <li><span class="route-time">44–50 min</span><span class="route-label">Decision flow, traps, summary and 10-question self-test</span></li>
+            </ol>
+          </div>
+
+          <!-- 01 · How to decode a case -->
+          <section class="lesson-section reveal" aria-labelledby="s5-decode">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">01</span>
+              <div class="section-head-text">
+                <p class="section-kicker">Read the constraint, not just the service</p>
+                <h2 id="s5-decode" data-toc="How to decode a case">Anatomy of a Module 2 scenario</h2>
+              </div>
+              <span class="time-badge">3 min</span>
+            </div>
+
+            <p class="lead">Every case study hides one <strong>constraint</strong> that eliminates three distractors. The stem says what is broken and what must not change; the right option honours both.</p>
+
+            <div class="grid four mt-14">
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile"><i data-lucide="search" aria-hidden="true"></i></span><h3>1 · Name the pain</h3></div>
+                <p>Hot partitions? Assets failing? Noisy alerts? Overrunning job? Write the failure in three words before looking at options.</p>
+              </div>
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile blue"><i data-lucide="lock" aria-hidden="true"></i></span><h3>2 · Spot the guardrail</h3></div>
+                <p>“Without public IPs”, “keep concurrency at 5”, “without heavy refactor”, “minimal operations”. Guardrails kill otherwise-tempting upgrades.</p>
+              </div>
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile violet"><i data-lucide="workflow" aria-hidden="true"></i></span><h3>3 · Match the pattern</h3></div>
+                <p>Read-replica offload, SQS buffering, NAT egress, OAC private origin, target tracking — each pain maps to one repeatable pattern.</p>
+              </div>
+              <div class="mini-card">
+                <div class="mini-head"><span class="icon-tile amber"><i data-lucide="octagon-x" aria-hidden="true"></i></span><h3>4 · Reject absolutes</h3></div>
+                <p>“Unlimited”, “always”, “zero lag”, “perfect consistency”, “eventually balances”. Extreme claims are almost always the distractor.</p>
+              </div>
+            </div>
+            <div class="callout note" role="note">
+              <i data-lucide="lightbulb" aria-hidden="true"></i>
+              <div><strong>Exam habit:</strong> underline the guardrail in the stem, then test each option against it. If an option solves the pain by breaking the guardrail, cross it out immediately.</div>
+            </div>
+          </section>
+
+          <!-- 02 · B01–B02: Reads & private delivery -->
+          <section class="lesson-section reveal" aria-labelledby="s5-resilience">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">02</span>
+              <div class="section-head-text">
+                <p class="section-kicker">B01 · B02</p>
+                <h2 id="s5-resilience" data-toc="B01–B02: Reads & private delivery">Scale reads safely, serve assets privately</h2>
+              </div>
+              <span class="time-badge">7 min</span>
+            </div>
+
+            <p class="lead">Two reliability questions with the same theme: <strong>keep the production path safe while adding capacity</strong>. First offload reads; second keep the S3 origin private behind CloudFront.</p>
+
+            <div class="drill-list">
+              <div class="drill-card">
+                <div class="drill-head"><span class="drill-id">B01</span><span class="pill green">Reliability</span></div>
+                <p class="drill-q">A retail site in us-east-1 struggles during sales events. Choose the option that improves resilience and read scalability without a major refactor.</p>
+                <div class="drill-answer">
+                  <span class="drill-mark" aria-hidden="true"><i data-lucide="check"></i></span>
+                  <div><span class="drill-label">Correct answer</span><p>Add read replicas and route read traffic via the application or a proxy, maintaining Multi-AZ for writes without a heavy refactor now.</p></div>
+                </div>
+                <p class="drill-why"><strong>Why:</strong> Read replicas offload read-heavy traffic from the primary while Multi-AZ keeps a synchronous standby for automatic failover. It scales reads with minimal application change.</p>
+                <p class="drill-trap"><strong>Reject:</strong> Disabling synchronous replication for “eventual consistency,” only enlarging the primary, or putting a cache before all queries including writes and promising linear scalability with perfect consistency.</p>
+              </div>
+              <div class="drill-card">
+                <div class="drill-head"><span class="drill-id">B02</span><span class="pill rose">Security</span></div>
+                <p class="drill-q">A documentation site fails to load assets. Identify the correct fix considering S3 Block Public Access and bucket-policy behaviour.</p>
+                <div class="drill-answer">
+                  <span class="drill-mark" aria-hidden="true"><i data-lucide="check"></i></span>
+                  <div><span class="drill-label">Correct answer</span><p>Keep Block Public Access enabled and use a bucket policy granting access to the CloudFront origin identity (OAC); serve the site through CloudFront instead of making objects public.</p></div>
+                </div>
+                <p class="drill-why"><strong>Why:</strong> Block Public Access prevents public-read objects and public ACLs. CloudFront can read a private bucket using Origin Access Control plus a bucket policy that allows only that distribution.</p>
+                <p class="drill-trap"><strong>Reject:</strong> Disabling Block Public Access globally, marking all objects public-read, using public ACLs while denying bucket policies, or generating rotating presigned URLs for every browser asset request.</p>
+              </div>
+            </div>
+
+            <div class="diagram-shell">
+              <div class="diagram-hint"><i data-lucide="move-horizontal" aria-hidden="true"></i> Swipe the diagram sideways to see every branch</div>
+              <div class="diagram-scroll">
+                <pre class="mermaid" id="s5-delivery-flow">
+  flowchart LR
+    U["Browser"] -->|"HTTPS"| CF["CloudFront edge&lt;br/&gt;TLS · cache"]
+    CF -->|"Origin Access Control"| S3["Private S3 bucket&lt;br/&gt;Block Public Access ON"]
+    BP["Bucket policy&lt;br/&gt;allow this distribution only"] -.-> S3
+    classDef user fill:#052e2b,stroke:#34d399,color:#d1fae5
+    classDef edge fill:#083344,stroke:#22d3ee,color:#cffafe
+    classDef bucket fill:#0c2a4d,stroke:#60a5fa,color:#dbeafe
+    classDef policy fill:#2e1065,stroke:#c084fc,color:#f3e8ff
+    class U user
+    class CF edge
+    class S3 bucket
+    class BP policy
+                </pre>
+              </div>
+              <div class="diagram-caption"><i data-lucide="lightbulb" aria-hidden="true"></i> B02 in one line: browsers see CloudFront, CloudFront proves its identity to S3, the bucket stays private.</div>
+            </div>
+
+            <div class="callout exam" role="note">
+              <i data-lucide="badge-check" aria-hidden="true"></i>
+              <div><strong>Exam rules:</strong> “More reads without touching writes” → <strong>read replicas + keep Multi-AZ</strong>. “Assets fail with Block Public Access on” → <strong>keep BPA on + OAC + bucket policy</strong>. Never fix a CloudFront asset problem by making the bucket public.</div>
+            </div>
+          </section>
+
+          <!-- 03 · B03–B04: Partition keys & back-pressure -->
+          <section class="lesson-section reveal" aria-labelledby="s5-throughput">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">03</span>
+              <div class="section-head-text">
+                <p class="section-kicker">B03 · B04</p>
+                <h2 id="s5-throughput" data-toc="B03–B04: Partition keys & back-pressure">Hot partitions and upload spikes</h2>
+              </div>
+              <span class="time-badge">7 min</span>
+            </div>
+
+            <p class="lead">Throughput failures have two shapes: <strong>uneven keys</strong> concentrate writes on a partition, or <strong>uneven arrival</strong> floods workers faster than they can drain. Fix the key distribution first; add a buffer for bursts.</p>
+
+            <div class="drill-list">
+              <div class="drill-card">
+                <div class="drill-head"><span class="drill-id">B03</span><span class="pill blue">Performance</span></div>
+                <p class="drill-q">A serverless API experiences hot partitions. Select the best mitigation for partition-key distribution and throughput management.</p>
+                <div class="drill-answer">
+                  <span class="drill-mark" aria-hidden="true"><i data-lucide="check"></i></span>
+                  <div><span class="drill-label">Correct answer</span><p>Redesign partition keys with higher cardinality, adopt adaptive capacity, batch writes and use on-demand throughput prudently.</p></div>
+                </div>
+                <p class="drill-why"><strong>Why:</strong> Hot partitions come from low-cardinality or uneven keys. A high-cardinality key spreads items across partitions; adaptive capacity and batching smooth bursts; on-demand absorbs unpredictable spikes.</p>
+                <p class="drill-trap"><strong>Reject:</strong> Random client throttling, switching to a single fixed partition key, adding GSIs as a cure, or moving to one normalized relational database with stronger constraints.</p>
+              </div>
+              <div class="drill-card">
+                <div class="drill-head"><span class="drill-id">B04</span><span class="pill green">Reliability</span></div>
+                <p class="drill-q">A batch upload creates spikes. Choose the configuration that manages back-pressure while keeping concurrency within the limit of five.</p>
+                <div class="drill-answer">
+                  <span class="drill-mark" aria-hidden="true"><i data-lucide="check"></i></span>
+                  <div><span class="drill-label">Correct answer</span><p>Use queue-based buffering with a visibility timeout, set reserved concurrency to five, and configure a DLQ for failed-message redrive.</p></div>
+                </div>
+                <p class="drill-why"><strong>Why:</strong> SQS absorbs the upload spike so Lambda pulls at a controlled rate. Reserved concurrency caps workers at five; the visibility timeout hides in-flight messages; a DLQ with redrive isolates poison messages.</p>
+                <p class="drill-trap"><strong>Reject:</strong> Unlimited Lambda concurrency, disabling visibility timeouts, polling S3 directly with long polling, or pushing retry notifications to clients and accepting periodic data loss.</p>
+              </div>
+            </div>
+
+            <div class="pipeline" role="img" aria-label="Batch upload spike to S3 triggers many events. An SQS queue buffers them with a visibility timeout and a DLQ. Lambda runs with reserved concurrency limited to five and writes idempotently to DynamoDB.">
+              <div class="pipe-node"><strong>S3 batch upload</strong><small>burst of events</small></div>
+              <span class="pipe-arrow" aria-hidden="true"><i data-lucide="arrow-right"></i></span>
+              <div class="pipe-node accent"><strong>SQS buffer</strong><small>visibility timeout · DLQ + redrive</small></div>
+              <span class="pipe-arrow" aria-hidden="true"><i data-lucide="arrow-right"></i></span>
+              <div class="pipe-node"><strong>Lambda ≤ 5</strong><small>reserved concurrency = 5 · idempotent</small></div>
+              <span class="pipe-arrow" aria-hidden="true"><i data-lucide="arrow-right"></i></span>
+              <div class="pipe-node private"><strong>Downstream DB</strong><small>controlled writes · no flood</small></div>
+            </div>
+
+            <div class="callout tip" role="note">
+              <i data-lucide="circle-check" aria-hidden="true"></i>
+              <div><strong>Memory hook:</strong> <strong>DynamoDB</strong> = fix the key (more distinct partition keys, adaptive capacity, batch writes, on-demand). <strong>SQS</strong> = fix the arrival rate (queue + visibility timeout + reserved concurrency 5 + DLQ redrive). Neither problem is solved by throttling clients randomly or removing limits.</div>
+            </div>
+          </section>
+
+          <!-- 04 · B05–B06: Private egress & alerts -->
+          <section class="lesson-section reveal" aria-labelledby="s5-ops">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">04</span>
+              <div class="section-head-text">
+                <p class="section-kicker">B05 · B06</p>
+                <h2 id="s5-ops" data-toc="B05–B06: Private egress & alerts">Patch privately, alert actionably</h2>
+              </div>
+              <span class="time-badge">7 min</span>
+            </div>
+
+            <p class="lead">Operations questions reward the <strong>boring, layered answer</strong>: keep instances private and route outbound updates through NAT; alarm on the user-facing failure and send responders context, not just a beep.</p>
+
+            <div class="drill-list">
+              <div class="drill-card">
+                <div class="drill-head"><span class="drill-id">B05</span><span class="pill rose">Security</span></div>
+                <p class="drill-q">Instances in private subnets need patches. Pick the approach that enables outbound updates securely without public IP assignments.</p>
+                <div class="drill-answer">
+                  <span class="drill-mark" aria-hidden="true"><i data-lucide="check"></i></span>
+                  <div><span class="drill-label">Correct answer</span><p>Place instances in private subnets with NAT Gateway egress; keep security groups restrictive and assign no public IPs anywhere.</p></div>
+                </div>
+                <p class="drill-why"><strong>Why:</strong> A private subnet route table sends outbound traffic through a NAT Gateway in a public subnet. Instances receive updates without inbound internet reachability or public addresses.</p>
+                <p class="drill-trap"><strong>Reject:</strong> Using an internet gateway directly from private subnets, assigning public IPs and opening SSH, disabling route tables, or copying packages manually via sneakernet.</p>
+              </div>
+              <div class="drill-card">
+                <div class="drill-head"><span class="drill-id">B06</span><span class="pill violet">Operational</span></div>
+                <p class="drill-q">Operations want actionable alerts. Which setup provides timely, deduplicated notifications and useful context for incident response?</p>
+                <div class="drill-answer">
+                  <span class="drill-mark" aria-hidden="true"><i data-lucide="check"></i></span>
+                  <div><span class="drill-label">Correct answer</span><p>Set an alarm on ALB 5XX with an SNS topic using email and chat integration; include runbook links and dashboards for responders.</p></div>
+                </div>
+                <p class="drill-why"><strong>Why:</strong> An ALB 5XX alarm tracks real server-side request failures. SNS fans out to email/chat; runbook links and dashboards give responders context so they can act quickly.</p>
+                <p class="drill-trap"><strong>Reject:</strong> Context-free SMS, weekly aggregated summaries, rapid paging that causes noise, or CPU-only alarms that make responders infer HTTP failures indirectly.</p>
+              </div>
+            </div>
+
+            <div class="vpc-wrap" role="img" aria-label="Private subnet instances have no public IPs and route 0.0.0.0/0 to a NAT Gateway in the public subnet. The NAT Gateway sends outbound patch downloads through the Internet Gateway. Inbound internet traffic cannot initiate connections to the instances.">
+              <div class="vpc-top">
+                <span class="vpc-title"><i data-lucide="network" aria-hidden="true"></i> B05 · Private patching path</span>
+                <span class="pill cyan">No public IPs</span>
+              </div>
+              <div class="vpc-grid">
+                <div class="vpc-subnet private">
+                  <div class="vpc-sub-head"><strong>Private subnet</strong><small>0.0.0.0/0 → NAT Gateway</small></div>
+                  <div class="vpc-nodes">
+                    <div class="vpc-node private"><i data-lucide="server" aria-hidden="true"></i> App instances <small>no public IP</small></div>
+                    <div class="vpc-node private"><i data-lucide="shield" aria-hidden="true"></i> Restrictive security group <small>outbound 443 only</small></div>
+                  </div>
+                </div>
+                <div class="vpc-subnet public">
+                  <div class="vpc-sub-head"><strong>Public subnet</strong><small>0.0.0.0/0 → Internet Gateway</small></div>
+                  <div class="vpc-nodes">
+                    <div class="vpc-node"><i data-lucide="arrow-left-right" aria-hidden="true"></i> NAT Gateway <small>outbound patch downloads</small></div>
+                    <div class="vpc-node"><i data-lucide="door-open" aria-hidden="true"></i> Internet Gateway <small>return traffic only</small></div>
+                  </div>
+                </div>
+              </div>
+              <div class="vpc-gateways">
+                <div class="vpc-gateway"><i data-lucide="download" aria-hidden="true"></i><div><strong>Outbound works:</strong> instances reach package repositories through NAT — no inbound exposure.</div></div>
+                <div class="vpc-gateway"><i data-lucide="bell-ring" aria-hidden="true"></i><div><strong>B06 alert recipe:</strong> ALB 5XX alarm → SNS (email + chat) → runbook link + dashboard.</div></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 05 · B07–B08: Lifecycle & latency scaling -->
+          <section class="lesson-section reveal" aria-labelledby="s5-cost-scale">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">05</span>
+              <div class="section-head-text">
+                <p class="section-kicker">B07 · B08</p>
+                <h2 id="s5-cost-scale" data-toc="B07–B08: Lifecycle & latency scaling">Archive economics and latency-aware scaling</h2>
+              </div>
+              <span class="time-badge">7 min</span>
+            </div>
+
+            <p class="lead">Cheap storage and steady latency both require naming the trade-off. Lifecycle lowers storage cost but adds <strong>retrieval latency</strong>; p95 target tracking holds latency steady with a <strong>floor and ceiling</strong> controlling spend.</p>
+
+            <div class="drill-list">
+              <div class="drill-card">
+                <div class="drill-head"><span class="drill-id">B07</span><span class="pill green">Sustainability</span></div>
+                <p class="drill-q">A team manages log archives. Which statement best captures the cost and retrieval trade-offs of the lifecycle policy?</p>
+                <div class="drill-answer">
+                  <span class="drill-mark" aria-hidden="true"><i data-lucide="check"></i></span>
+                  <div><span class="drill-label">Correct answer</span><p>Lifecycle reduces cost but increases retrieval latency; plan restore windows and retrieval classes for infrequent access patterns.</p></div>
+                </div>
+                <p class="drill-why"><strong>Why:</strong> Moving archives to colder S3 tiers lowers storage cost, but retrieval adds latency and fees. Restore windows and the retrieval tier must match how quickly the data might be needed.</p>
+                <p class="drill-trap"><strong>Reject:</strong> “Lifecycle guarantees instant retrieval from Glacier,” “lifecycle disables versioning and safely deletes previous versions,” or “archives remove the need for DR and backups.”</p>
+              </div>
+              <div class="drill-card">
+                <div class="drill-head"><span class="drill-id">B08</span><span class="pill blue">Performance</span></div>
+                <p class="drill-q">A microservice fluctuates diurnally. Select the scaling configuration that maintains steady latency at minimal compute cost.</p>
+                <div class="drill-answer">
+                  <span class="drill-mark" aria-hidden="true"><i data-lucide="check"></i></span>
+                  <div><span class="drill-label">Correct answer</span><p>Target tracking on p95 latency with a modest floor and ceiling; capacity provider balancing cluster capacity with cost constraints.</p></div>
+                </div>
+                <p class="drill-why"><strong>Why:</strong> Target tracking on p95 latency scales on the user-perceived signal rather than CPU alone. A floor protects baseline traffic, a ceiling caps spend, and a capacity provider balances ECS tasks across the cluster.</p>
+                <p class="drill-trap"><strong>Reject:</strong> Fixed capacity regardless of traffic, manual chat-command scaling, or scaling only on average CPU while ignoring latency and request metrics.</p>
+              </div>
+            </div>
+
+            <div class="lifecycle-track" role="img" aria-label="Log archive lifecycle example: Day 0 logs stay in S3 Standard; after 30 days they move to Glacier Flexible Retrieval; restores take minutes to hours and incur retrieval fees; after 365 days objects expire.">
+              <div class="lifecycle-step">
+                <span class="lifecycle-when"><i data-lucide="zap" aria-hidden="true"></i> Day 0 · hot</span>
+                <strong>S3 Standard</strong>
+                <small>Logs are written and read frequently. Millisecond access.</small>
+              </div>
+              <div class="lifecycle-step">
+                <span class="lifecycle-when"><i data-lucide="archive" aria-hidden="true"></i> After 30 days</span>
+                <strong>Glacier Flexible Retrieval</strong>
+                <small>Lower storage cost. Retrieval takes minutes to hours and adds fees.</small>
+              </div>
+              <div class="lifecycle-step">
+                <span class="lifecycle-when"><i data-lucide="clock" aria-hidden="true"></i> On restore</span>
+                <strong>Plan the restore window</strong>
+                <small>Choose a retrieval class that fits the access need; archives are not instant hot storage.</small>
+              </div>
+              <div class="lifecycle-step">
+                <span class="lifecycle-when"><i data-lucide="trash-2" aria-hidden="true"></i> After 365 days</span>
+                <strong>Expire objects</strong>
+                <small>Delete data that no longer needs retention — lifecycle is not a backup or DR plan.</small>
+              </div>
+            </div>
+            <p class="lifecycle-foot"><i data-lucide="lightbulb" aria-hidden="true"></i> B08 pairs the same trade-off thinking with compute: scale on p95 latency with a modest floor and ceiling, and let a capacity provider balance tasks across the cluster within cost constraints.</p>
+          </section>
+
+          <!-- 06 · B01–B08 decision flow -->
+          <section class="lesson-section reveal" aria-labelledby="s5-patterns">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">06</span>
+              <div class="section-head-text">
+                <p class="section-kicker">One cue → one pattern</p>
+                <h2 id="s5-patterns" data-toc="B01–B08 decision flow">Case-study decision flow for B01–B08</h2>
+              </div>
+              <span class="time-badge">6 min</span>
+            </div>
+
+            <p class="lead">Cover the options and practise going from the stem’s clue straight to the pattern. If you can name the pattern before reading the answers, the distractor set collapses.</p>
+
+            <div class="diagram-shell">
+              <div class="diagram-hint"><i data-lucide="move-horizontal" aria-hidden="true"></i> Swipe the diagram sideways to see every branch</div>
+              <div class="diagram-scroll">
+                <pre class="mermaid" id="s5-pattern-flow">
+  flowchart TD
+    Q{"What is the scenario constraint?"}
+    Q -->|"Sales-event read pressure · keep writes safe"| R1["B01 · Read replicas + route reads; keep Multi-AZ"]
+    Q -->|"Assets fail · Block Public Access stays on"| R2["B02 · Keep BPA + OAC + bucket policy"]
+    Q -->|"Hot partitions on a key-value table"| R3["B03 · High-cardinality keys + adaptive capacity + batching"]
+    Q -->|"Batch spike · Lambda capped at 5"| R4["B04 · SQS buffer + reserved concurrency + DLQ"]
+    Q -->|"Private subnet needs patches · no public IPs"| R5["B05 · NAT Gateway egress + restrictive SGs"]
+    Q -->|"Noisy or context-free incident alerts"| R6["B06 · 5XX alarm → SNS + runbook + dashboards"]
+    Q -->|"Archive cost vs restore time"| R7["B07 · Lifecycle lowers cost, adds retrieval latency"]
+    Q -->|"Diurnal latency-sensitive service"| R8["B08 · p95 target tracking + floor/ceiling"]
+    classDef question fill:#1e1b4b,stroke:#a78bfa,stroke-width:1.5px,color:#f5f3ff
+    classDef r fill:#083344,stroke:#22d3ee,color:#cffafe
+    classDef g fill:#052e2b,stroke:#34d399,color:#d1fae5
+    classDef a fill:#3b1d0a,stroke:#fbbf24,color:#fef3c7
+    class Q question
+    class R1,R4,R7 r
+    class R2,R5,R6 g
+    class R3,R8 a
+                </pre>
+              </div>
+              <div class="diagram-caption"><i data-lucide="lightbulb" aria-hidden="true"></i> Read the constraint → name the pattern → test the options. B01–B08 never ask for unlimited concurrency or public buckets.</div>
+            </div>
+
+            <h3 class="mt-22">Six-second cue table</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Cue in the question</th><th>What it points to</th></tr></thead>
+                <tbody>
+                  <tr><td>A retail site in us-east-1 struggles during sales events. Choose the option that improves resilience and read scalability without a major refactor</td><td>Sales-event read pressure + “without major refactor” → <strong>read replicas + route reads; keep Multi-AZ</strong>.</td></tr>
+                  <tr><td>A documentation site fails to load assets. Identify the correct fix considering S3 Block Public Access and bucket-policy behaviour</td><td>S3 + CloudFront assets broken + Block Public Access → <strong>keep BPA on + OAC + bucket policy</strong>.</td></tr>
+                  <tr><td>A serverless API experiences hot partitions. Select the best mitigation for partition-key distribution and throughput management</td><td>DynamoDB hot partitions → <strong>high-cardinality keys + adaptive capacity + batching + on-demand</strong>.</td></tr>
+                  <tr><td>A batch upload creates spikes. Choose the configuration that manages back-pressure while keeping concurrency within the limit of five</td><td>Upload spike + Lambda concurrency cap (5) → <strong>S3 → SQS buffer → Lambda(reserved = 5) + DLQ/redrive</strong>.</td></tr>
+                  <tr><td>Instances in private subnets need patches. Pick the approach that enables outbound updates securely without public IP assignments</td><td>Private subnet + outbound patches + no public IPs → <strong>NAT Gateway egress + restrictive SGs</strong>.</td></tr>
+                  <tr><td>Operations want actionable alerts. Which setup provides timely, deduplicated notifications and useful context for incident response?</td><td>Actionable alerts for ALB 5XX → <strong>alarm on 5XX rate → SNS email/chat + runbook + dashboard</strong>.</td></tr>
+                  <tr><td>A team manages log archives. Which statement best captures the cost and retrieval trade-offs of the lifecycle policy?</td><td>Archive lifecycle 30 → Glacier, expire 365 → <strong>lower cost + higher retrieval latency; plan restore window/class</strong>.</td></tr>
+                  <tr><td>A microservice fluctuates diurnally. Select the scaling configuration that maintains steady latency at minimal compute cost</td><td>Diurnal latency-sensitive service → <strong>target tracking on p95 + floor/ceiling + capacity provider</strong>.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 07 · Trap decoder -->
+          <section class="lesson-section reveal" aria-labelledby="s5-traps">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">07</span>
+              <div class="section-head-text">
+                <p class="section-kicker">Spot the absolute</p>
+                <h2 id="s5-traps" data-toc="Trap decoder">Eight traps to reject from B01–B08</h2>
+              </div>
+              <span class="time-badge">4 min</span>
+            </div>
+
+            <p class="lead">Each trap below turns a real pattern into a tempting shortcut. Learn the wrong phrasing so you can eliminate options before you finish reading them.</p>
+
+            <div class="trap-grid">
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">01</span><div><p class="trap-wrong">“Disable synchronous replication for eventual consistency, or put a cache in front of writes.”</p><p class="trap-right">B01 uses <strong>read replicas</strong> for read scaling while <strong>Multi-AZ stays on</strong> for failover; caches do not fix every write path.</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">02</span><div><p class="trap-wrong">“Disable Block Public Access and make all objects public-read so assets load.”</p><p class="trap-right">B02 keeps <strong>BPA enabled</strong> and lets CloudFront read private objects through <strong>OAC + bucket policy</strong>.</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">03</span><div><p class="trap-wrong">“Hot partitions? Throttle clients randomly or add GSIs to guarantee perfect balance.”</p><p class="trap-right">B03 redesigns <strong>high-cardinality partition keys</strong>, uses adaptive capacity, batch writes and on-demand throughput.</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">04</span><div><p class="trap-wrong">“Upload spike? Use unlimited Lambda concurrency or poll S3 directly.”</p><p class="trap-right">B04 buffers with <strong>SQS</strong>, caps workers with <strong>reserved concurrency = 5</strong>, uses visibility timeout and a DLQ redrive policy.</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">05</span><div><p class="trap-wrong">“Give private instances public IPs and open SSH for patches.”</p><p class="trap-right">B05 keeps instances private and routes outbound updates through a <strong>NAT Gateway</strong> with restrictive security groups.</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">06</span><div><p class="trap-wrong">“Send context-free SMS for every alarm, or alert on CPU only.”</p><p class="trap-right">B06 alarms on <strong>ALB 5XX</strong>, routes via <strong>SNS</strong>, and includes runbook links and dashboards for actionable context.</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">07</span><div><p class="trap-wrong">“Lifecycle guarantees instant retrieval from Glacier, or replaces backups.”</p><p class="trap-right">B07 lifecycle <strong>lowers cost and raises retrieval latency</strong>; plan restore windows/retrieval class and keep backups separate.</p></div></div>
+              <div class="trap-card"><span class="trap-index" aria-hidden="true">08</span><div><p class="trap-wrong">“Scale only on average CPU, or use manual chat-driven capacity changes.”</p><p class="trap-right">B08 uses <strong>target tracking on p95 latency</strong> with a floor and ceiling, plus a capacity provider for cost-aware balancing.</p></div></div>
+            </div>
+          </section>
+
+          <!-- 08 · Notebook summary -->
+          <section class="lesson-section reveal" aria-labelledby="s5-summary">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">08</span>
+              <div class="section-head-text">
+                <p class="section-kicker">Your one-page recall sheet</p>
+                <h2 id="s5-summary" data-toc="Notebook summary">Notebook summary — copy this</h2>
+              </div>
+              <span class="time-badge">3 min</span>
+            </div>
+
+            <p class="lead">If you remember only these lines from Hour 5, make them these. Read them once, then copy them into your revision notebook.</p>
+            <div class="summary-wrap">
+              <div class="summary-inner">
+                <div class="summary-top">
+                  <h3>Hour 05 · Module 2 — B01–B08</h3>
+                  <button class="btn btn-soft btn-sm" type="button" data-copy-summary><i data-lucide="copy" aria-hidden="true"></i> Copy summary</button>
+                </div>
+                <ol class="summary-list" data-summary-list>
+                  <li><strong>B01 read scaling:</strong> add read replicas and route read traffic via app or proxy; keep Multi-AZ for writes. Read replicas offload reads; Multi-AZ protects failover.</li>
+                  <li><strong>B02 private delivery:</strong> keep S3 Block Public Access enabled, use CloudFront OAC + bucket policy to read the private bucket; never make objects public or hand out presigned URLs for every asset.</li>
+                  <li><strong>B03 hot partitions:</strong> redesign with high-cardinality partition keys, adaptive capacity, batch writes and prudent on-demand throughput. GSIs add query patterns, not base-key balance.</li>
+                  <li><strong>B04 back-pressure:</strong> S3 → SQS buffer (visibility timeout) → Lambda with reserved concurrency = 5 → downstream; DLQ + redrive for poison messages.</li>
+                  <li><strong>B05 private egress:</strong> private subnet instances with no public IPs route 0.0.0.0/0 to a NAT Gateway in a public subnet; restrictive security groups allow only needed outbound traffic.</li>
+                  <li><strong>B06 actionable alerts:</strong> alarm on ALB 5XX → SNS (email + chat) with runbook links and dashboards. Avoid context-free SMS, weekly-only summaries and CPU-only proxies.</li>
+                  <li><strong>B07 lifecycle trade-off:</strong> moving logs to Glacier after 30 days lowers cost but increases retrieval latency; plan restore windows and retrieval class, and expire after 365 days. Lifecycle is not backup or DR.</li>
+                  <li><strong>B08 diurnal scaling:</strong> target-track p95 latency with a modest floor and ceiling; use a capacity provider to balance cluster capacity with cost constraints. Do not scale on average CPU alone.</li>
+                  <li><strong>Case-reading habit:</strong> name the pain, spot the guardrail, match the pattern, reject absolutes (“unlimited”, “always”, “guaranteed”).</li>
+                  <li><strong>Cost + availability:</strong> read replicas do not replace Multi-AZ, NAT gives outbound-only access, and OAC keeps the origin private while CloudFront serves users.</li>
+                </ol>
+              </div>
+            </div>
+            
+          </section>
+
+          <!-- 09 · Self-test -->
+          <section class="lesson-section reveal" aria-labelledby="s5-quiz">
+            <div class="section-head">
+              <span class="section-index" aria-hidden="true">09</span>
+              <div class="section-head-text">
+                <p class="section-kicker">Check yourself before Hour 6</p>
+                <h2 id="s5-quiz" data-toc="Self-test: 10 questions">Self-test — 10 questions</h2>
+              </div>
+              <span class="time-badge">6 min</span>
+            </div>
+
+            <div class="quiz-mount" data-quiz="5"></div>
+          </section>
+
+          <!-- Completion -->
+          <div class="completion-card reveal">
+            <div class="completion-copy">
+              <p class="eyebrow">Finish line</p>
+              <h3>Finished Hour 5?</h3>
+              <p>Mark it complete and update your sprint progress. Next up: <strong>Hour 6 — Module 2 — B09–B15</strong> is live on its own page.</p>
+            </div>
+            <div class="completion-actions">
+              <button class="btn btn-primary" type="button" data-complete-hour="5" aria-pressed="false"><i data-lucide="check-circle" aria-hidden="true"></i> Mark Hour 5 complete</button>
+              <a class="btn btn-soft" href="hour-6.html">Start Hour 6 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============================== ROADMAP ============================== -->
+    <section class="roadmap" id="sprint-roadmap" aria-labelledby="roadmap-title">
+      <div class="roadmap-head reveal">
+        <div>
+          <p class="eyebrow">Sprint roadmap</p>
+          <h2 id="roadmap-title">Your 10-hour sprint map</h2>
+          <p data-roadmap-copy>All 10 hours are live. Work through them in order or jump to any hour from the sprint map — same theme, same layout, one new set of notes and diagrams per hour.</p>
+        </div>
+        <span class="pill violet"><i data-lucide="lock" aria-hidden="true" style="width:11px;height:11px"></i> <span data-roadmap-queued>0 hours queued</span></span>
+      </div>
+      <div class="roadmap-grid" id="roadmapGrid"></div>
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span class="footer-brand"><i data-lucide="cloud" aria-hidden="true"></i> 10-Hour Cloud Sprint · India Skills 2027</span>
+      <span class="footer-meta"><span data-live-footer>10 of 10 hours live</span><span class="footer-dot" aria-hidden="true"></span><span>District Level MCQ Prep</span></span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top" title="Back to top"><i data-lucide="arrow-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="assets/js/sprint-data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

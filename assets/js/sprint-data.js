@@ -33,7 +33,7 @@
       "short": "Services",
       "title": "Storage, Databases, Compute & Integration",
       "href": "hour-3.html",
-      "unlocked": false,
+      "unlocked": true,
       "roadmap": {
         "title": "Storage, Databases, Compute & Integration",
         "desc": "S3, RDS, DynamoDB, Lambda, SQS & more"
@@ -248,6 +248,122 @@
           options: ['Keep versioning in the same bucket only', 'Replicate to a separate backup account and another region, keep versioning on, and use ownership override', 'Disable versioning and rely on lifecycle expiration', 'Store copies on instance disks in one Availability Zone'],
           answer: 1,
           why: 'Cross-region replication survives a regional failure; a separate backup account with ownership override protects copies from production-account compromise. Versioning guards against overwrites and deletions.'
+        }
+      ]
+    },
+    3: {
+      next: 'Hour 4',
+      pass: 8,
+      items: [
+        {
+          q: 'A database on EC2 shows latency spikes; its gp2 volumes rely on burst credits. Which change gives predictable IOPS within budget?',
+          options: [
+            'Move the database to instance store volumes and rely on them for durability',
+            'Provision gp3 volumes with the required baseline IOPS and throughput, then monitor and adjust',
+            'Use magnetic volumes because rotational media gives predictable database latency',
+            'Overprovision capacity tenfold and accept idle costs for predictability'
+          ],
+          answer: 1,
+          why: 'gp3 lets you provision baseline IOPS and throughput independently of volume size, so performance is predictable under load. Instance store is ephemeral; gp2 burst credits can run out; overprovisioning wastes money.'
+        },
+        {
+          q: 'Log archives are rarely read but must be kept for a year. The team wants lower storage cost after 30 days. Which lifecycle approach is best?',
+          options: [
+            'Keep everything in S3 Standard and delete manually after a year',
+            'Transition to a colder tier such as Glacier Flexible Retrieval after 30 days, choose a retrieval class that fits restore needs, and expire after 365 days — documenting restore windows',
+            'Transition to Deep Archive after 30 days and promise instant retrieval',
+            'Disable versioning and delete previous versions immediately'
+          ],
+          answer: 1,
+          why: 'Lifecycle rules lower long-term storage cost, but cold tiers add retrieval time and fees. Choose a tier that matches how quickly restores are needed, and plan expiration and restore windows explicitly.'
+        },
+        {
+          q: 'Mobile clients upload 5 GB files over unreliable cellular networks. Which approach improves reliability while conserving server resources?',
+          options: [
+            'Proxy uploads through application servers, storing parts in RAM before writing to S3',
+            'Use single PUT operations; retries on failures eventually succeed for multi-gigabyte objects',
+            'Use multipart uploads with presigned part URLs, checksums and resume of failed parts',
+            'Disable checksums because TCP guarantees integrity on unreliable networks'
+          ],
+          answer: 2,
+          why: 'Multipart upload splits large objects into parts; presigned part URLs let clients upload directly to S3, checksums verify integrity and failed parts can be resumed. Single PUT over cellular is fragile and RAM proxying wastes server memory.'
+        },
+        {
+          q: 'During peak hours, analytics queries slow the OLTP primary. Which design protects production writes while enabling read-heavy analytics safely?',
+          options: [
+            'Route reads to a read replica, monitor replication lag, throttle analytics if lag grows, and keep Multi-AZ on the primary',
+            'Promote the read replica permanently and point all reads and writes at it',
+            'Use the Multi-AZ standby to serve analytics queries',
+            'Disable Multi-AZ and backups to reduce load on the primary'
+          ],
+          answer: 0,
+          why: 'Read replicas offload read-only and analytics traffic asynchronously; monitor lag and throttle analytics if it grows. Multi-AZ is a synchronous standby for failover, not read scaling — and it must remain on the primary.'
+        },
+        {
+          q: 'A serverless API using API Gateway, Lambda and DynamoDB suffers hot partitions under heavy writes. Which mitigation improves distribution and throughput?',
+          options: [
+            'Throttle client requests randomly and rely on retries when writes stall',
+            'Redesign partition keys with higher cardinality, adopt adaptive capacity, batch writes and use on-demand throughput prudently',
+            'Switch to a single fixed partition key and add GSIs to guarantee perfect balance',
+            'Move to one normalized relational instance to simplify scaling'
+          ],
+          answer: 1,
+          why: 'Hot partitions come from low-cardinality or uneven keys. Redesign keys for high cardinality (or shard writes), use adaptive capacity and batch writes, and consider on-demand capacity. Random throttling and a single key make the problem worse.'
+        },
+        {
+          q: 'A relational MySQL-compatible workload varies sharply and the team wants minimal operational overhead. Which configuration balances cost and performance?',
+          options: [
+            'Self-manage a single-node database and scale it manually',
+            'Use Aurora Serverless v2 with an appropriate capacity range, monitor scaling events and tune connections and timeouts for bursts',
+            'Provision the largest fixed instance permanently and avoid autoscaling',
+            'Replace the relational database with DynamoDB and emulate joins'
+          ],
+          answer: 1,
+          why: 'Aurora Serverless v2 scales relational capacity within a configured range for variable workloads. Monitor scaling and tune connection pools/timeouts. It preserves relational joins and transactions; DynamoDB is not a drop-in relational replacement.'
+        },
+        {
+          q: 'Batch S3 uploads create spikes that overwhelm Lambda workers capped at concurrency five. Which design manages backpressure within the limit?',
+          options: [
+            'Add an SQS queue between S3 and Lambda, keep reserved concurrency at five, tune visibility timeout, add DLQ + redrive and alarm on queue age',
+            'Have Lambda poll S3 directly with long polling to bypass SQS and simplify error handling',
+            'Raise Lambda concurrency to unlimited during spikes and remove reserved concurrency',
+            'Push notifications to clients to retry uploads faster and accept occasional data loss'
+          ],
+          answer: 0,
+          why: 'A queue buffers spikes so Lambda drains at a controlled rate. Keep reserved concurrency at five, tune the visibility timeout, send poison messages to a DLQ with redrive, and alarm on queue age. Polling S3 or unlimited concurrency overloads downstream.'
+        },
+        {
+          q: 'A legacy web tier keeps sessions in local files. Which approach enables horizontal scaling without sticky sessions?',
+          options: [
+            'Keep local session files and replicate them periodically with cron',
+            'Enable sticky sessions permanently and scale instances manually',
+            'Externalize sessions to a shared store such as ElastiCache or DynamoDB so any instance can serve any request',
+            'Disable sessions and ask clients to resend credentials on every request'
+          ],
+          answer: 2,
+          why: 'Putting session state in a shared store keeps the web tier stateless, so load balancers can send any request to any instance. Sticky sessions and local files couple users to instances and break easy failover/scaling.'
+        },
+        {
+          q: 'A backend occasionally overloads and the business wants fair limits for API clients. What should be configured?',
+          options: [
+            'API Gateway usage plans with API keys, method and burst throttling, and clear quota communication to clients',
+            'Disable throttling and rely solely on backend autoscaling to absorb all traffic',
+            'Use network ACLs to rate-limit HTTP API requests at the packet level',
+            'Replace API Gateway with S3 static website hosting for better throttling'
+          ],
+          answer: 0,
+          why: 'Usage plans + API keys identify clients and apply per-client quotas and rates; method/burst throttling protects the backend while giving fair limits. Network ACLs are packet-level and cannot enforce API quotas; S3 cannot host dynamic APIs.'
+        },
+        {
+          q: 'A nightly cleanup job overruns and sometimes misses items. Which improvement provides predictability and visibility without overprovisioning?',
+          options: [
+            'Increase the function timeout and hope nightly variations finish',
+            'Run cleanup in parallel heavy functions at maximum concurrency',
+            'Use an EventBridge scheduled rule to invoke a lightweight idempotent Lambda with detailed metrics and alarms',
+            'Replace scheduling with manual scripts executed by operators'
+          ],
+          answer: 2,
+          why: 'EventBridge scheduled rules reliably trigger work; keep the function lightweight and idempotent, and add detailed metrics and alarms to spot overruns. Manual scripts are error-prone, and heavy parallel functions overprovision and create unexpected charges.'
         }
       ]
     }

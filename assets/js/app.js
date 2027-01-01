@@ -110,12 +110,36 @@
 
     const copy = $('[data-roadmap-copy]');
     if (copy) {
-      const liveText = live <= 1 ? 'Hour 1 is live.' : 'Hours 1–' + live + ' are live.';
-      copy.textContent = liveText + ' Each next hour gets its own page as you finish the previous one — same theme, same layout, one new set of notes and diagrams.';
+      if (queued === 0) {
+        copy.textContent = 'All ' + total + ' hours are live. Work through them in order or jump to any hour from the sprint map — same theme, same layout, one new set of notes and diagrams per hour.';
+      } else {
+        const liveText = live <= 1 ? 'Hour 1 is live.' : 'Hours 1–' + live + ' are live.';
+        copy.textContent = liveText + ' Each next hour gets its own page as you finish the previous one — same theme, same layout, one new set of notes and diagrams.';
+      }
     }
 
     const queuedEl = $('[data-roadmap-queued]');
-    if (queuedEl) queuedEl.textContent = queued + (queued === 1 ? ' hour queued' : ' hours queued');
+    if (queuedEl) {
+      if (queued === 0) {
+        queuedEl.textContent = live + ' of ' + total + ' live';
+        const pillEl = queuedEl.closest('.pill');
+        if (pillEl && pillEl.classList.contains('violet')) {
+          pillEl.classList.remove('violet');
+          pillEl.classList.add('green');
+          const oldIcon = pillEl.querySelector('svg, [data-lucide]');
+          if (oldIcon) {
+            const icon = document.createElement('i');
+            icon.setAttribute('data-lucide', 'sparkles');
+            icon.setAttribute('aria-hidden', 'true');
+            icon.style.width = '11px';
+            icon.style.height = '11px';
+            oldIcon.replaceWith(icon);
+          }
+        }
+      } else {
+        queuedEl.textContent = queued + (queued === 1 ? ' hour queued' : ' hours queued');
+      }
+    }
   }
 
   /* ---------------------------------------------------------------------
@@ -387,12 +411,15 @@
     valueEl.textContent = String(score);
     let title = '';
     let message = '';
-    if (ratio >= 0.9) {
+    if (score >= pass && ratio >= 0.9) {
       title = 'Exam-ready.';
       message = 'Outstanding. You know the Hour ' + hour + ' mental model — keep this momentum going.';
-    } else if (ratio >= 0.7) {
+    } else if (score >= pass) {
       title = 'Solid work — review your misses.';
-      message = 'Reread the sections for the questions you missed, then continue. Target ' + pass + '/' + total + ' before moving on.';
+      message = 'Reread the sections for the questions you missed, then continue. You cleared the ' + pass + '/' + total + ' target.';
+    } else if (ratio >= 0.6) {
+      title = 'Almost there — close the gaps.';
+      message = 'Reread the weak sections, retake the quiz, and aim for at least ' + pass + '/' + total + ' before moving on.';
     } else {
       title = 'Revisit Hour ' + hour + ' before moving on.';
       message = 'Reread the weak sections and retake the quiz. Aim for at least ' + pass + '/' + total + '.';
