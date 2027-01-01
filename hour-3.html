@@ -369,10 +369,10 @@ flowchart LR
                 <h3>Multi-AZ standby</h3>
                 <span class="vs-sub">High availability · synchronous · automatic failover</span>
                 <ul>
-                  <li><i data-lucide="check" aria-hidden="true"></i> A standby in another Availability Zone receives a synchronous copy of every write</li>
-                  <li><i data-lucide="check" aria-hidden="true"></i> If the primary or its AZ fails, RDS automatically fails over to the standby</li>
-                  <li><i data-lucide="check" aria-hidden="true"></i> <strong>Not for read scaling</strong> — the standby does not serve normal read traffic</li>
-                  <li><i data-lucide="check" aria-hidden="true"></i> Protects against AZ failure, not a regional disaster or accidental data deletion</li>
+                  <li><i data-lucide="check" aria-hidden="true"></i> <span>A standby in another Availability Zone receives a synchronous copy of every write</span></li>
+                  <li><i data-lucide="check" aria-hidden="true"></i> <span>If the primary or its AZ fails, RDS automatically fails over to the standby</span></li>
+                  <li><i data-lucide="check" aria-hidden="true"></i> <span><strong>Not for read scaling</strong> — the standby does not serve normal read traffic</span></li>
+                  <li><i data-lucide="check" aria-hidden="true"></i> <span>Protects against AZ failure, not a regional disaster or accidental data deletion</span></li>
                 </ul>
               </div>
               <div class="vs-card replica">
@@ -380,10 +380,10 @@ flowchart LR
                 <h3>Read replica</h3>
                 <span class="vs-sub">Read scaling · asynchronous · replication lag</span>
                 <ul>
-                  <li><i data-lucide="check" aria-hidden="true"></i> Asynchronous copy you can route read-only queries and analytics to</li>
-                  <li><i data-lucide="check" aria-hidden="true"></i> Offloads reporting from the OLTP primary; can be promoted to a standalone DB if needed</li>
-                  <li><i data-lucide="check" aria-hidden="true"></i> <strong>May lag</strong> — monitor replication lag and throttle analytics if it grows</li>
-                  <li><i data-lucide="check" aria-hidden="true"></i> Not a substitute for Multi-AZ: the primary still needs its synchronous standby</li>
+                  <li><i data-lucide="check" aria-hidden="true"></i> <span>Asynchronous copy you can route read-only queries and analytics to</span></li>
+                  <li><i data-lucide="check" aria-hidden="true"></i> <span>Offloads reporting from the OLTP primary; can be promoted to a standalone DB if needed</span></li>
+                  <li><i data-lucide="check" aria-hidden="true"></i> <span><strong>May lag</strong> — monitor replication lag and throttle analytics if it grows</span></li>
+                  <li><i data-lucide="check" aria-hidden="true"></i> <span>Not a substitute for Multi-AZ: the primary still needs its synchronous standby</span></li>
                 </ul>
               </div>
             </div>
@@ -691,11 +691,11 @@ flowchart TD
             <div class="completion-copy">
               <p class="eyebrow">Finish line</p>
               <h3>Finished Hour 3?</h3>
-              <p>Mark it complete and update your sprint progress. Next up: <strong>Hour 4 — District Module 1 (A01–A30)</strong>, a full concept drill, added as a new page when you are ready.</p>
+              <p>Mark it complete and update your sprint progress. Next up: <strong>Hour 4 — District Module 1 (A01–A30)</strong> is live on its own page.</p>
             </div>
             <div class="completion-actions">
               <button class="btn btn-primary" type="button" data-complete-hour="3" aria-pressed="false"><i data-lucide="check-circle" aria-hidden="true"></i> Mark Hour 3 complete</button>
-              <a class="btn btn-soft" href="#sprint-roadmap">Sprint map <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+              <a class="btn btn-soft" href="hour-4.html">Start Hour 4 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
             </div>
           </div>
         </div>
@@ -710,7 +710,7 @@ flowchart TD
           <h2 id="roadmap-title">Your 10-hour sprint map</h2>
           <p data-roadmap-copy>All 10 hours are live. Work through them in order or jump to any hour from the sprint map — same theme, same layout, one new set of notes and diagrams per hour.</p>
         </div>
-        <span class="pill violet"><i data-lucide="lock" aria-hidden="true" style="width:11px;height:11px"></i> <span data-roadmap-queued>0 hours queued</span></span>
+        <span class="pill green" data-roadmap-pill><i data-lucide="sparkles" aria-hidden="true" style="width:11px;height:11px"></i> <span data-roadmap-queued>10 of 10 live</span></span>
       </div>
       <div class="roadmap-grid" id="roadmapGrid"></div>
     </section>

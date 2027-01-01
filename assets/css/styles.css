@@ -420,6 +420,8 @@ strong { color: var(--text); font-weight: 700; }
 .callout.tip svg { color: var(--green); }
 .callout.note { border-left-color: var(--amber); background: var(--amber-bg); }
 .callout.note svg { color: var(--amber); }
+.callout.exam { border-left-color: var(--violet); background: var(--violet-bg); }
+.callout.exam svg { color: var(--violet); }
 
 /* Markdown-ish content tables */
 .table-wrap { overflow-x: auto; margin-top: 13px; border: 1px solid var(--border); border-radius: 15px; background: var(--surface-2); scrollbar-width: thin; }
